@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { toast } from "sonner";
-import { ArrowLeft, Brain, Eye, EyeOff, PartyPopper } from "lucide-react";
+import { ArrowLeft, Brain, Eye, EyeOff, Check } from "lucide-react";
 import type { MemorizationProgress } from "@/core/types";
 import { review, reviewQueue, type MemorizationRating } from "@/core/schedule/srs";
 import { useItems, useProgress } from "@/lib/data/hooks";
@@ -16,10 +16,10 @@ import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import { Progress } from "@/components/ui/progress";
 
-const RATINGS: Array<{ rating: MemorizationRating; label: string; hint: string }> = [
-  { rating: "learning", label: "Still learning", hint: "See it again tomorrow" },
-  { rating: "familiar", label: "Familiar", hint: "A few days" },
-  { rating: "memorized", label: "Memorized", hint: "A week or more" },
+const RATINGS: Array<{ rating: MemorizationRating; label: string }> = [
+  { rating: "learning", label: "Still learning" },
+  { rating: "familiar", label: "Familiar" },
+  { rating: "memorized", label: "Memorized" },
 ];
 
 export function MemorizeView() {
@@ -70,7 +70,7 @@ export function MemorizeView() {
 
   const header = (
     <div className="mb-6 flex items-center justify-between gap-3">
-      <Link href="/practice" className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
+      <Link href="/practice" className="inline-flex min-h-11 items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
         <ArrowLeft className="size-4" /> Practice
       </Link>
       {total > 0 && (
@@ -104,8 +104,8 @@ export function MemorizeView() {
       <div className="mx-auto max-w-2xl">
         {header}
         <EmptyState
-          icon={PartyPopper}
-          title={done.length ? "Session complete — bārak Allāhu fīk" : "You're all caught up"}
+          icon={Check}
+          title={done.length ? "Session complete" : "You're all caught up"}
           description={done.length ? `You reviewed ${reviewed} ${reviewed === 1 ? "card" : "cards"}.` : "Nothing is due right now. You can still practise everything."}
           action={
             <Button
@@ -117,7 +117,7 @@ export function MemorizeView() {
                 setPracticeAll(true);
               }}
             >
-              Practise all cards anyway
+              Practice all cards
             </Button>
           }
         />
@@ -137,7 +137,7 @@ export function MemorizeView() {
           animate={{ opacity: 1, x: 0 }}
           exit={{ opacity: 0, x: -24 }}
           transition={{ duration: 0.22 }}
-          className="paper-card min-h-80 p-6 sm:p-10"
+          className="min-h-80 [overflow-wrap:anywhere] sm:px-8"
           data-testid="flashcard"
         >
           <p className="text-sm text-muted-foreground capitalize">{prog.state}</p>
@@ -162,23 +162,27 @@ export function MemorizeView() {
           </div>
 
           {!revealed ? (
-            <Button className="mt-8 w-full" size="lg" onClick={() => setRevealed(true)}>
-              <Eye /> Reveal answer
+            <Button className="mt-8" variant="page" onClick={() => setRevealed(true)}>
+              Reveal answer <Eye />
             </Button>
           ) : (
-            <div className="mt-8 grid gap-2 sm:grid-cols-3">
-              {RATINGS.map((r) => (
-                <Button key={r.rating} variant={r.rating === "memorized" ? "default" : "outline"} className="h-auto flex-col py-2.5" onClick={() => rate(r.rating)}>
-                  <span>{r.label}</span>
-                  <span className="text-[11px] font-normal opacity-70">{r.hint}</span>
-                </Button>
-              ))}
+            <div className="mt-8 grid gap-2 min-[360px]:grid-cols-3" aria-label="Next review" role="group">
+              {RATINGS.map(({ rating, label }) => {
+                const days = review(prog, rating).intervalDays;
+                return (
+                  <Button key={rating} variant="outline" className="h-auto flex-col gap-1 px-1 py-3 text-center whitespace-normal hover:border-primary"
+                    onClick={() => rate(rating)}>
+                    <span>{label}</span>
+                    <span className="text-xs font-normal text-primary">{days === 1 ? "Tomorrow" : `In ${days} days`}</span>
+                  </Button>
+                );
+              })}
             </div>
           )}
         </motion.article>
       </AnimatePresence>
 
-      <div className="mt-5 flex flex-wrap justify-center gap-6 text-sm">
+      <div className="mt-6 flex flex-wrap justify-center gap-6 border-t pt-6 text-sm">
         <div className="flex items-center gap-2">
           <Switch id="show-ar" checked={showArabic} onCheckedChange={setShowArabic} />
           <Label htmlFor="show-ar" className="flex items-center gap-1.5">

@@ -4,8 +4,9 @@ import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
-import { ArrowLeft, Loader2, Lock, Trash2 } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Loader2, Lock, Trash2 } from "lucide-react";
 import type { JournalEntry } from "@/core/types";
+import { config } from "@/lib/config";
 import { TOPICS } from "@/core/classify/topics";
 import { getRepository } from "@/lib/data/repository";
 import { errorMessage } from "@/lib/actions";
@@ -59,16 +60,16 @@ export function JournalEntryView() {
     }
   };
 
-  const remindersSupported = typeof window !== "undefined" && "Notification" in window;
+  const remindersSupported = config.dataMode === "supabase" && typeof window !== "undefined" && "Notification" in window;
 
   return (
     <div className="mx-auto max-w-2xl">
-      <Link href="/journal" className="mb-4 inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
+      <Link href="/journal" className="mb-4 inline-flex min-h-11 items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
         <ArrowLeft className="size-4" /> Journal
       </Link>
-      <div className="paper-card space-y-5 p-5 sm:p-8">
+      <div className="space-y-5 border-t pt-5">
         <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
-          <Lock className="size-3" /> Private · your own words, not Quran or hadith
+          <Lock className="size-3" /> Private journal
         </p>
         <Input
           value={draft.title}
@@ -115,7 +116,7 @@ export function JournalEntryView() {
           </div>
           <div className="space-y-1.5">
             <Label htmlFor="j-rem">Reminder</Label>
-            <div className="flex h-8 items-center gap-3">
+            <div className="flex h-11 items-center gap-3">
               <Switch
                 id="j-rem"
                 checked={draft.reminderEnabled}
@@ -137,11 +138,11 @@ export function JournalEntryView() {
         </div>
         {draft.reminderEnabled && (
           <p className="text-xs text-muted-foreground">
-            The reminder time is saved with this entry. Scheduled notifications aren&apos;t delivered yet — that needs a future native app or push setup.
+            Saved with this entry for preview only.
           </p>
         )}
-        <div className="flex items-center justify-between gap-2 border-t pt-4">
-          {!isNew ? (
+        <div className="flex flex-col-reverse items-center gap-2 border-t pt-4">
+          {!isNew && (
             <Button
               variant="ghost"
               className="text-destructive"
@@ -153,11 +154,9 @@ export function JournalEntryView() {
             >
               <Trash2 /> Delete
             </Button>
-          ) : (
-            <span />
           )}
-          <Button onClick={save} disabled={saving || (!draft.title.trim() && !draft.body.trim() && !draft.arabicText.trim())}>
-            {saving && <Loader2 className="animate-spin" />} Save
+          <Button variant="page" onClick={save} disabled={saving || (!draft.title.trim() && !draft.body.trim() && !draft.arabicText.trim())}>
+            Save {saving ? <Loader2 className="animate-spin" /> : <ArrowUpRight />}
           </Button>
         </div>
       </div>

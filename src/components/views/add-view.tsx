@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
+import { config } from "@/lib/config";
+import { AddDua } from "@/components/upload/add-dua";
 import { AnimatePresence, motion } from "motion/react";
 import { toast } from "sonner";
 import { AlertTriangle, Camera, ClipboardPaste, Crop, FileText, ImagePlus, Images, Loader2, ScanText, X } from "lucide-react";
@@ -55,6 +57,14 @@ function fileEntry(file: Blob, name: string): Entry {
 }
 
 export function AddView() {
+  const params = useSearchParams();
+  if (config.dataMode === "local" && !params.has("shared") && params.get("from") !== "quick" && params.get("mode") !== "library") {
+    return <AddDua />;
+  }
+  return <LibraryImport />;
+}
+
+function LibraryImport() {
   const router = useRouter();
   const [entries, setEntries] = useState<Entry[]>([]);
   const [savingId, setSavingId] = useState<string | null>(null);

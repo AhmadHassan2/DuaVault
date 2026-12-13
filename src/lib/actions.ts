@@ -10,7 +10,6 @@ import { getRepository } from "@/lib/data/repository";
 export async function toggleFavorite(item: SavedItem) {
   try {
     await getRepository().updateItem(item.id, { isFavorite: !item.isFavorite });
-    toast.success(item.isFavorite ? "Removed from favorites" : "Added to favorites");
   } catch (e) {
     toast.error(errorMessage(e));
   }
@@ -19,7 +18,7 @@ export async function toggleFavorite(item: SavedItem) {
 export async function markPracticed(item: SavedItem) {
   try {
     await getRepository().recordPractice(item.id, "practiced");
-    toast.success("Marked as practiced", { description: "May Allah accept it from you." });
+    toast.success("Marked as practiced");
   } catch (e) {
     toast.error(errorMessage(e));
   }

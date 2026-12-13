@@ -77,34 +77,32 @@ export function CollectionsView() {
   const byId = new Map((items.data ?? []).map((i) => [i.id, i]));
 
   return (
-    <div>
+    <div className="vault-page">
       <PageHeader
         title="Collections"
-        description="Group items for a person, an occasion or a season."
-        actions={
+        actions={collections.data?.length ? (
           <NewCollectionDialog
             trigger={
-              <Button>
+              <Button variant="link">
                 <Plus /> New
               </Button>
             }
           />
-        }
+        ) : null}
       />
       {collections.loading ? (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="divide-y">
           {[0, 1, 2].map((i) => (
             <div key={i} className="paper-card h-36 animate-pulse" />
           ))}
         </div>
       ) : collections.data?.length ? (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="divide-y">
           {collections.data.map((c) => {
             const first = c.itemIds.map((id) => byId.get(id)).find(Boolean);
             return (
-              <Link key={c.id} href={`/collections/${c.id}`} className="paper-card flex flex-col gap-2 p-5 transition-transform hover:-translate-y-0.5">
-                <FolderHeart className="size-5 text-gold" />
-                <h2 className="text-xl font-medium">{c.name}</h2>
+              <Link key={c.id} href={`/collections/${c.id}`} className="block space-y-2 py-5 hover:text-primary">
+                <h2 className="flex items-center gap-3 text-2xl"><FolderHeart className="size-5 shrink-0 text-primary" /> {c.name}</h2>
                 {c.description && <p className="line-clamp-2 text-sm text-muted-foreground">{c.description}</p>}
                 {first?.arabicText && (
                   <p lang="ar" dir="rtl" className="arabic line-clamp-1 text-right text-lg text-foreground/70">
@@ -126,8 +124,8 @@ export function CollectionsView() {
           action={
             <NewCollectionDialog
               trigger={
-                <Button>
-                  <Plus /> Create your first
+                <Button variant="page">
+                  New collection <Plus />
                 </Button>
               }
             />

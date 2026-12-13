@@ -1,0 +1,135 @@
+import { expect, test } from "@playwright/test";
+import sample from "../../src/components/upload/sample-dua.json";
+
+test("sample, daily schedule, edit, filter and disable", async ({ page }) => {
+  await page.clock.setFixedTime(new Date("2026-10-26T08:30:00"));
+  await page.goto("/");
+  await expect(page.getByText("Your vault is empty")).toBeVisible();
+  await page.getByRole("link", { name: /Try a sample screenshot/ }).click();
+  await expect(page.getByLabel("Arabic text", { exact: true })).toHaveValue(sample.arabicText);
+  await expect(page.getByLabel("English text", { exact: true })).toHaveValue(sample.englishText);
+  await page.getByLabel("Recitation context").fill("in the morning");
+  await expect(page.getByRole("switch")).not.toBeChecked();
+  await page.getByRole("switch").click();
+  await expect(page.getByLabel("Reminder time")).toHaveValue("07:30");
+  await page.getByRole("button", { name: "Save to vault" }).click();
+  const reading = page.getByTestId("reading-card");
+  await expect(reading).toContainText("in the morning");
+  const arabic = reading.locator('[lang="ar"]');
+  await expect(arabic).toHaveCSS("direction", "rtl");
+  expect(await arabic.evaluate((el) => {
+    const style = getComputedStyle(el);
+    return parseFloat(style.lineHeight) / parseFloat(style.fontSize);
+  })).toBeGreaterThan(2);
+  await expect(reading.locator('[lang="en"]')).toHaveCSS("direction", "ltr");
+  await page.getByRole("button", { name: /Daily reminder/ }).click();
+  await expect(page.getByTestId("notification-preview")).toContainText("7:30 AM");
+  await page.keyboard.press("Escape");
+  await page.getByRole("main").getByRole("link", { name: "Vault", exact: true }).click();
+  await page.getByText(/Tomorrow at 7:30 AM/).click();
+  await page.getByRole("button", { name: /Daily reminder/ }).click();
+  await page.getByLabel("Reminder time").fill("15:10");
+  await page.getByRole("button", { name: "Save reminder" }).click();
+  await expect(page.getByText("Reminder saved", { exact: true })).toBeVisible();
+  await page.reload();
+  await page.getByRole("button", { name: /Daily reminder/ }).click();
+  await expect(page.getByLabel("Reminder time")).toHaveValue("15:10");
+  await page.keyboard.press("Escape");
+  await page.getByRole("button", { name: "More options" }).click();
+  await page.getByRole("button", { name: "Edit dua" }).click();
+  await page.getByLabel("Title").fill("Ease");
+  await page.getByLabel("Category").selectOption("guidance");
+  await page.getByRole("button", { name: "Save changes" }).click();
+  await expect(reading).toContainText("Guidance");
+  await page.getByRole("button", { name: /Daily reminder/ }).click();
+  await page.getByRole("switch").click();
+  await page.getByRole("button", { name: "Disable reminder" }).click();
+  await expect(page.getByText("Reminder disabled")).toBeVisible();
+  await page.goto("/home");
+  await page.getByRole("button", { name: "Guidance" }).click();
+  await expect(page.getByRole("list", { name: "Saved duas" })).toContainText("Ease");
+  await expect(page.getByText(/Next reminder/)).toHaveCount(0);
+});
+
+test("selected screenshot requires manual transcription and survives reload", async ({ page }) => {
+  await page.goto("/add");
+  const chooser = page.waitForEvent("filechooser");
+  await page.getByRole("button", { name: "Choose screenshot" }).click();
+  await (await chooser).setFiles("public/sample-dua.png");
+  await expect(page.getByRole("img", { name: "Original screenshot" })).toBeVisible();
+  await expect(page.getByLabel("Arabic text", { exact: true })).toHaveValue("");
+  await expect(page.getByLabel("English text", { exact: true })).toHaveValue("");
+  await page.getByLabel("Title").fill("Manual entry");
+  await page.getByRole("button", { name: "Save to vault" }).click();
+  await expect(page.getByText(/Enter Arabic or English/)).toBeVisible();
+  await page.getByLabel("Arabic text", { exact: true }).fill(sample.arabicText);
+  await page.getByRole("button", { name: "Save to vault" }).click();
+  await expect(page.getByTestId("reading-card")).toContainText("Manual entry");
+  await page.reload();
+  await expect(page.getByTestId("reading-card").locator('[lang="en"]')).toHaveCount(0);
+  await page.getByRole("button", { name: "More options" }).click();
+  await page.getByRole("button", { name: "View original screenshot" }).click();
+  await expect(page.getByRole("dialog", { name: "Original screenshot" }).getByRole("img")).toHaveJSProperty("naturalWidth", 960);
+});
+
+test("preserves whitespace, mixed text and the original after edits", async ({ page }) => {
+  await page.goto("/home");
+  await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Add dua" }).click();
+  await page.getByRole("button", { name: "Paste text" }).click();
+  const raw = "  " + sample.arabicText + "\n\n" + sample.englishText + "  ";
+  await page.getByLabel("Dua text").fill(raw);
+  await page.getByRole("button", { name: "Review dua" }).click();
+  await expect(page.getByLabel("Arabic text", { exact: true })).toHaveValue(raw);
+  await page.getByLabel("Title").fill("My paste");
+  await page.getByRole("button", { name: "Back to Add dua" }).click();
+  await page.getByRole("button", { name: "Review dua" }).click();
+  await expect(page.getByLabel("Title")).toHaveValue("My paste");
+  await page.getByLabel("Arabic text", { exact: true }).fill("");
+  const english = "  " + sample.englishText + "\n\n  ";
+  await page.getByLabel("English text", { exact: true }).fill(english);
+  await page.getByRole("button", { name: "Save to vault" }).click();
+  await expect(page.getByTestId("reading-card")).toContainText("My paste");
+  await page.reload();
+  const reading = page.getByTestId("reading-card");
+  await expect(reading.locator('[lang="en"]')).toHaveJSProperty("textContent", english);
+  await expect(reading.locator('[lang="ar"]')).toHaveCount(0);
+  await expect(page.getByRole("button", { name: /Daily reminder/ })).toContainText("Off");
+  await page.getByRole("button", { name: "More options" }).click();
+  await page.getByRole("button", { name: "Edit dua" }).click();
+  await page.getByText("Original pasted text").click();
+  await expect(page.locator("details p")).toHaveJSProperty("textContent", raw);
+});
+
+test("turns between saved duas and retains reading preferences and filters", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const title of ["First reading", "Second reading"]) {
+    await page.goto("/add?sample=1");
+    await page.getByLabel("Title").fill(title);
+    await page.getByRole("button", { name: "Save to vault" }).click();
+    await expect(page.getByTestId("reading-card")).toContainText(title);
+  }
+  await page.getByRole("button", { name: "Previous dua" }).click();
+  await expect(page.getByTestId("reading-card")).toContainText("First reading");
+  await page.getByRole("button", { name: "Favorite", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Favorited" })).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("button", { name: "Reading preferences" }).click();
+  await page.getByRole("button", { name: "Large" }).click();
+  await page.getByRole("switch", { name: "Show English with Arabic" }).click();
+  await page.keyboard.press("Escape");
+
+  await page.goto("/home");
+  const featured = page.getByRole("region", { name: "Featured dua" });
+  const heading = featured.getByRole("heading");
+  const initial = await heading.innerText();
+  await expect(featured.locator('[lang="en"]')).toHaveCount(0);
+  expect(await featured.locator('[lang="ar"]').evaluate(el => parseFloat(getComputedStyle(el).fontSize))).toBeGreaterThanOrEqual(36);
+  await featured.getByRole("button", { name: "Another dua" }).click();
+  await expect(heading).not.toHaveText(initial);
+  await page.getByRole("button", { name: "Favorites", exact: true }).click();
+  const saved = page.getByRole("list", { name: "Saved duas" });
+  await expect(saved.getByRole("link")).toHaveCount(1);
+  await saved.getByText("First reading").click();
+  await expect(page.getByTestId("reading-card")).toContainText("First reading");
+  await page.getByRole("main").getByRole("link", { name: "Vault", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Favorites", exact: true })).toHaveAttribute("aria-pressed", "true");
+});

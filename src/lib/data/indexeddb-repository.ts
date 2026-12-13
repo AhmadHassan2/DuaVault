@@ -102,10 +102,12 @@ export class IndexedDbRepository implements Repository<Blob> {
 
   async updateItem(id: string, patch: ItemPatch): Promise<SavedItem> {
     const db = await this.db();
-    const existing = await db.get("items", id);
+    const tx = db.transaction("items", "readwrite");
+    const existing = await tx.store.get(id);
     if (!existing) throw new Error("Item not found");
     const updated: SavedItem = { ...existing, ...patch, id, updatedAt: new Date().toISOString() };
-    await db.put("items", updated);
+    await tx.store.put(updated);
+    await tx.done;
     return this.changed(updated);
   }
 

@@ -1,29 +1,53 @@
 # DuaVault
 
-A calm, mobile-first library for the Islamic content you screenshot — duas, adhkar, verses, hadith and reminders — so you actually come back to it.
+DuaVault opens to a reading from your saved duas. Swipe to another dua, tap the heart to favorite it, or use **Aa** to adjust Arabic size and English visibility. The list below the reading filters by category or favorites.
 
-**Save it → Understand it → Remember it → Practice it.**
+## Try the local prototype
 
-- Screenshots are read **on your device** with Tesseract.js (Arabic + English). No paid AI, no API key, no cloud LLM.
-- Content is classified by **transparent, rule-based** logic you can always correct before saving.
-- Arabic is checked against a **trusted Quran dataset** (Tanzil) and any **vetted hadith/dua datasets you import**. Nothing is marked verified without a dataset match, and DuaVault never invents references, grades, translations or transliterations.
-- **Time-of-day reminders:** a morning dua reminds you in the morning, evening adhkar in the evening, before-sleep duas at night — on Home, as a notification while the app is open, and via “Add to calendar” for reliable phone alerts.
-- A **daily dua** from your own vault, **spaced-repetition memorization**, collections, situational search (“I'm feeling overwhelmed”), and a private dua journal.
-- Works fully offline-first in **on-device mode** (IndexedDB) or with **Supabase** (auth, Postgres + RLS, private storage).
+1. Open **Vault** and tap the **+** button.
+2. Choose **Try a sample screenshot** for a prefilled example. Its image and text come from `public/sample-dua.png` and `src/components/upload/sample-dua.json`. Choose your own screenshot for manual transcription, or paste text to preserve the original.
+3. Review the Arabic or English, add a title, and pick a category. Recitation context is optional and independent of the daily reminder.
+4. Tap **Save to vault**. Open **Daily reminder** to see the lock screen preview. Use **More options** to edit, check the screenshot, or add a dua to memorization.
 
----
+Local entries, screenshots, and daily times stay in IndexedDB in the same browser profile and origin. Keep the hostname and port the same between sessions. The prototype uses a fixture for the sample and previews reminders without delivering notifications.
 
-## Quick start (on-device mode — no accounts)
+**Library → Import to library** retains the separate on-device OCR and reference verification workflow. **Practice** includes spaced repetition, and **Journal** stores private entries separately.
+
+## Launch locally
+
+The prototype runs in the browser with Next.js. These steps were tested with Node.js 24 and pnpm 12.10.1. Local mode needs no account or environment file.
+
+From the project folder in the VS Code terminal, install dependencies once and start the development server.
 
 ```bash
-pnpm install
-pnpm fetch:quran      # one-time: downloads the Tanzil Quran text + translation into public/data (gitignored)
-pnpm dev              # http://localhost:3000
+pnpm install --frozen-lockfile
+pnpm dev --port 3036 --hostname localhost
 ```
 
-Skipping `fetch:quran` is fine — the app works, but Quran verification is disabled and items show as unverified.
+Open [DuaVault](http://localhost:3036/home). For a phone preview in Chrome on macOS, open DevTools with **⌘⌥I**, then press **⌘⇧M** and select a phone or set the viewport to **390 × 844**. Keep the terminal running to see edits as you save.
 
-The first OCR run downloads the Tesseract engine and Arabic/English language data (a few MB) from jsDelivr. Your images never leave the browser.
+Press **Ctrl+C** to stop. To reopen your local vault, run just the development command and use the same browser profile and URL. If the vault looks empty, check the port and browser profile before clearing anything.
+
+### Preview a production build
+
+To check the installable app and its icons, run the following in a second terminal. Open [the production preview](http://localhost:3100/home). This port has separate local storage, so it starts with its own vault.
+
+```bash
+pnpm build
+pnpm start --port 3100 --hostname localhost
+```
+
+### Run the browser tests
+
+Keep the development server running on port 3036. In another terminal, install Chromium and download the Quran reference dataset once, then run Playwright.
+
+```bash
+pnpm exec playwright install chromium
+pnpm fetch:quran
+E2E_PORT=3036 pnpm e2e
+```
+
+The sample screenshot and manual entry work without the dataset. The separate library OCR test downloads Tesseract and language files on first use.
 
 ## Scripts
 
@@ -38,7 +62,7 @@ The first OCR run downloads the Tesseract engine and Arabic/English language dat
 | `pnpm import:references <file.json> [--supabase]` | Import a vetted hadith/dua/dhikr dataset |
 | `pnpm generate:categories` | Regenerate the categories migration from `src/core/taxonomy.ts` |
 
-## Demo video
+## Legacy demo video
 
 `demo/` contains a scripted demo film: reels feed → screenshot → saving it in DuaVault → app tour → a morning reminder on a train.
 
@@ -111,7 +135,7 @@ Each engine is behind an interface and independently replaceable:
 
 1. Create a project at supabase.com (free tier is fine).
 2. Apply the migrations: `supabase link --project-ref <ref>` then `supabase db push` (or paste `supabase/migrations/*.sql` into the SQL editor, in order).
-3. Auth → URL configuration: add `https://<your-domain>/auth/callback` (and `http://localhost:3000/auth/callback` for dev) to redirect URLs.
+3. Auth → URL configuration: add `https://<your-domain>/auth/callback` (and `http://localhost:3036/auth/callback` for dev) to redirect URLs.
 4. Set in `.env.local`:
    ```
    NEXT_PUBLIC_DATA_MODE=supabase
@@ -150,9 +174,9 @@ The importer rejects sources without a licence/URL and grades without a grade so
 
 ## What's tested
 
-- **Unit (Vitest, 57 tests):** normalization never mutates originals, OCR cleanup, segmentation, reference parsing, Quran matching (exact, Uthmani, multi-verse, partial, OCR-damaged, no match), verification statuses and grade handling, classifier per category, SRS, daily pick determinism/weighting, duplicate detection, situational search, the full pipeline with an OCR test double, time-of-day reminder detection, due windows (incl. across midnight) and the .ics calendar export.
-- **E2E (Playwright, desktop + Pixel 7):** typed text → verified → save → library → detail → favorite/practice → memorization → collection → flashcard review → daily card; mismatched-reference flagging + Find What You Need; morning reminder → Home "Morning adhkar time" card (frozen clock); journal privacy; navigation; **real Tesseract OCR** on a rendered screenshot through to the saved original image.
-- **Database:** `pnpm test:db` applies both migrations to plain Postgres with stubbed `auth`/`storage` schemas and checks cross-user isolation (read, search, update, collection linking, storage upload, owner spoofing).
+- **Vitest** covers normalization, classification, verification, search, daily readings, spaced repetition, reminder scheduling and calendar export.
+- **Playwright** covers the sample, manual screenshot transcription, exact pasted text, Arabic layout, editing, reminder changes, local persistence, reading preferences, filters, practice, collections, journal privacy and navigation. The separate library OCR test runs once on desktop.
+- **Database tests** use temporary PostgreSQL with stubbed auth and storage schemas to check cross-user isolation. Put `postgres`, `initdb`, `pg_ctl` and `psql` on your PATH before running `pnpm test:db`.
 
 ## Known limitations
 
@@ -160,9 +184,9 @@ The importer rejects sources without a licence/URL and grades without a grade so
 - The Supabase repository and auth flow are implemented, but were only tested against plain Postgres with stubbed auth/storage (`pnpm test:db`), not a live Supabase project.
 - No hadith/dua datasets are bundled, so hadith can only be “source given, not verified” until you import one.
 - Transliteration and audio appear only when a dataset provides them; none ships today.
-- Reminders: morning/evening/before-sleep items get a daily reminder automatically. Delivered as a Home card + browser notification while DuaVault is open, and via a daily repeating calendar file (.ics) when closed. True background push needs a push server or native app (not built).
+- In local mode, a daily reminder stores the time and shows a lock screen preview. It does not send a notification.
 - The PWA share target works on Chromium/Android once installed; it is not supported on iOS Safari. Content behind private social-media accounts can't be fetched — save a screenshot instead.
-- In on-device mode, clearing site data deletes the vault. Use Profile → Export.
+- In on-device mode, clearing site data deletes the vault. Use Settings → Your data to export a backup first.
 
 ## Next phases
 

@@ -1,12 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, History } from "lucide-react";
+import { ArrowUpRight, History } from "lucide-react";
 import { progressSummary, reviewQueue } from "@/core/schedule/srs";
 import { neverRevisited } from "@/core/schedule/daily";
 import { useItems, usePractice, useProgress } from "@/lib/data/hooks";
 import { relativeTime } from "@/lib/format";
-import { PageHeader, SectionHeading, Stat } from "@/components/common";
+import { PageHeader, SectionHeading } from "@/components/common";
 import { DailyCard } from "@/components/practice/daily-card";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
@@ -23,48 +23,43 @@ export function PracticeView() {
   const recent = (practice.data ?? []).filter((p) => p.kind !== "viewed").slice(0, 8);
   const unread = neverRevisited(all);
 
+  const next = due[0] ?? [...prog].sort((a, b) => a.dueAt.localeCompare(b.dueAt))[0];
+  const first = next && byId.get(next.itemId);
+
   return (
-    <div className="space-y-10">
-      <PageHeader title="Practice" description="Today's dua, and the cards you're memorizing." />
-
-      {items.loading ? <div className="paper-card h-72 animate-pulse" /> : <DailyCard items={all} progress={prog} />}
-
-      <section className="paper-card p-5 sm:p-6">
-        <div className="flex flex-wrap items-center gap-4">
-          <div className="min-w-0 flex-1">
-            <h2 className="text-xl font-medium">Memorization</h2>
-            <p className="text-sm text-muted-foreground">
-              {summary.total
-                ? due.length
-                  ? `${due.length} ready to review`
-                  : "All caught up — your next cards will be ready soon."
-                : "Add duas to your memorization list from any item."}
-            </p>
-          </div>
-          <Button asChild disabled={!summary.total}>
-            <Link href="/practice/memorize">
-              {due.length ? "Start review" : "Open flashcards"} <ArrowRight />
-            </Link>
-          </Button>
-        </div>
-        {summary.total > 0 && (
-          <div className="mt-5 space-y-3">
-            <Progress value={(summary.memorized / summary.total) * 100} aria-label="Memorized share" />
-            <div className="grid grid-cols-3 gap-2">
-              <Stat value={summary.learning} label="learning" />
-              <Stat value={summary.familiar} label="familiar" />
-              <Stat value={summary.memorized} label="memorized" />
-            </div>
-          </div>
-        )}
-      </section>
+    <div className="vault-page space-y-8">
+      <PageHeader title="Practice" />
+      {items.loading || progress.loading ? (
+        <div className="h-60 animate-pulse rounded-xl bg-muted" />
+      ) : (
+        <>
+          {first && (
+            <section className="border-b pb-8">
+              <p className="text-sm text-primary">
+                {due.length ? `${due.length} ready to review` : `Next review ${relativeTime(next.dueAt)}`}
+              </p>
+              <h2 dir="auto" className="mt-2 text-3xl">{first.title}</h2>
+              <Progress className="mt-6" value={(summary.memorized / summary.total) * 100} aria-label="Memorized share" />
+              <p className="mt-2 text-sm text-muted-foreground">
+                {summary.learning} learning · {summary.familiar} familiar · {summary.memorized} memorized
+              </p>
+              <Button variant="page" className="mt-6" asChild>
+                <Link href="/practice/memorize">
+                  {due.length ? "Start practice" : "Open flashcards"} <ArrowUpRight />
+                </Link>
+              </Button>
+            </section>
+          )}
+          <DailyCard items={all} progress={prog} />
+        </>
+      )}
 
       {unread.length > 0 && (
         <section>
-          <SectionHeading title="Haven't opened since saving" />
-          <div className="flex flex-wrap gap-2">
+          <SectionHeading title="Unread" />
+          <div className="divide-y border-y">
             {unread.slice(0, 8).map((i) => (
-              <Link key={i.id} href={`/items/${i.id}`} className="rounded-md border px-3 py-1.5 text-sm hover:border-foreground/25">
+              <Link key={i.id} href={`/items/${i.id}`} className="block py-3 hover:text-primary">
                 {i.title}
               </Link>
             ))}
@@ -72,9 +67,9 @@ export function PracticeView() {
         </section>
       )}
 
-      <section>
-        <SectionHeading title="Recent practice" />
-        {recent.length ? (
+      {recent.length > 0 && (
+        <section>
+          <SectionHeading title="Recent practice" />
           <ul className="divide-y border-y">
             {recent.map((p) => (
               <li key={p.id} className="flex items-center gap-3 py-2.5 text-sm">
@@ -86,10 +81,8 @@ export function PracticeView() {
               </li>
             ))}
           </ul>
-        ) : (
-          <p className="text-sm text-muted-foreground">Items you mark as read or review will be listed here.</p>
-        )}
-      </section>
+        </section>
+      )}
     </div>
   );
 }

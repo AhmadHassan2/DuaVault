@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { BookOpen, Search, SlidersHorizontal, X } from "lucide-react";
+import { ArrowUpRight, BookOpen, Search, SlidersHorizontal, X } from "lucide-react";
 import type { ContentType, SavedItem } from "@/core/types";
 import { TAXONOMY, getTypeDefinition } from "@/core/taxonomy";
 import { topicLabel } from "@/core/classify/topics";
@@ -65,13 +65,13 @@ export function LibraryView({ type }: { type?: ContentType }) {
   const anyFilter = filter !== "all" || tag !== "any" || subcategory !== "any" || query.trim();
 
   return (
-    <div>
+    <div className="vault-page lg:max-w-4xl">
       <PageHeader
         title={def ? def.label : "Library"}
         description={def ? def.description : undefined}
         actions={
-          <Button asChild>
-            <Link href="/add">Add</Link>
+          <Button asChild variant="link">
+            <Link href="/add?mode=library">Import to library <ArrowUpRight /></Link>
           </Button>
         }
       />
@@ -83,8 +83,8 @@ export function LibraryView({ type }: { type?: ContentType }) {
             href={tab.href}
             aria-current={tab.active ? "page" : undefined}
             className={cn(
-              "-mb-px border-b-2 pb-2.5 text-sm whitespace-nowrap transition-colors",
-              tab.active ? "border-foreground font-medium text-foreground" : "border-transparent text-muted-foreground hover:text-foreground",
+              "-mb-px min-h-11 border-b-2 py-2.5 text-sm whitespace-nowrap transition-colors",
+              tab.active ? "border-primary font-medium text-primary" : "border-transparent text-muted-foreground hover:text-foreground",
             )}
           >
             {tab.label} <span className="text-muted-foreground tabular-nums">{tab.count}</span>
@@ -112,8 +112,8 @@ export function LibraryView({ type }: { type?: ContentType }) {
               onClick={() => setFilter(f.id)}
               aria-pressed={filter === f.id}
               className={cn(
-                "rounded-md px-2.5 py-1 text-sm transition-colors",
-                filter === f.id ? "bg-muted font-medium text-foreground" : "text-muted-foreground hover:text-foreground",
+                "rounded-md px-2 py-1 text-sm transition-colors",
+                filter === f.id ? "bg-secondary font-medium text-primary" : "text-muted-foreground hover:text-foreground",
               )}
             >
               {f.label}
@@ -166,7 +166,7 @@ export function LibraryView({ type }: { type?: ContentType }) {
       </div>
 
       {items.loading ? (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-x-10 sm:grid-cols-2">
           {[0, 1, 2, 3, 4, 5].map((i) => (
             <ItemCardSkeleton key={i} />
           ))}
@@ -174,7 +174,7 @@ export function LibraryView({ type }: { type?: ContentType }) {
       ) : items.error ? (
         <p className="rounded-md border border-destructive/30 bg-destructive/5 p-4 text-sm">Couldn&apos;t load your library: {items.error.message}</p>
       ) : visible.length ? (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-testid="library-grid">
+        <div className="grid gap-x-10 sm:grid-cols-2" data-testid="library-grid">
           {visible.map((item) => (
             <ItemCard key={item.id} item={item} memorization={progressById.get(item.id)} />
           ))}

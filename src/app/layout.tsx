@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Amiri, Figtree, Newsreader, Noto_Naskh_Arabic } from "next/font/google";
+import { Amiri, Figtree, Noto_Naskh_Arabic } from "next/font/google";
 import { Toaster } from "sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { ThemeScript } from "@/components/theme/theme-script";
@@ -7,7 +7,6 @@ import { ServiceWorkerRegistration } from "@/components/pwa/service-worker-regis
 import "./globals.css";
 
 const ui = Figtree({ variable: "--font-ui", subsets: ["latin"] });
-const display = Newsreader({ variable: "--font-display", subsets: ["latin"], style: ["normal", "italic"] });
 const arabicQuran = Amiri({ variable: "--font-arabic-quran", subsets: ["arabic"], weight: ["400", "700"] });
 const arabicNaskh = Noto_Naskh_Arabic({ variable: "--font-arabic-naskh", subsets: ["arabic"] });
 
@@ -23,10 +22,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f6f2ea" },
-    { media: "(prefers-color-scheme: dark)", color: "#171f1c" },
-  ],
+  themeColor: "#202432",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -34,7 +30,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${ui.variable} ${display.variable} ${arabicQuran.variable} ${arabicNaskh.variable} h-full`}
+      className={`${ui.variable} ${arabicQuran.variable} ${arabicNaskh.variable} h-full`}
     >
       <head>
         <ThemeScript />

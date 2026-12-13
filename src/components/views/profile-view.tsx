@@ -32,7 +32,7 @@ import { cn } from "@/lib/utils";
 
 function Card({ title, children, description }: { title: string; description?: string; children: React.ReactNode }) {
   return (
-    <section className="paper-card p-5 sm:p-6">
+    <section className="border-t pt-6">
       <h2 className="text-xl font-medium">{title}</h2>
       {description && <p className="mt-1 text-sm text-muted-foreground">{description}</p>}
       <div className="mt-4">{children}</div>
@@ -79,26 +79,25 @@ export function ProfileView() {
   };
 
   return (
-    <div className="space-y-6">
-      <PageHeader title="Profile & settings" />
+    <div className="vault-page space-y-6">
+      <PageHeader title="Settings" className="mb-0 border-0 pb-0" />
 
       <nav className="grid grid-cols-3 gap-2 lg:hidden" aria-label="More">
         {[
-          { href: "/find", label: "Find", icon: Search },
+          { href: "/find", label: "Search", icon: Search },
           { href: "/collections", label: "Collections", icon: FolderHeart },
           { href: "/journal", label: "Journal", icon: NotebookPen },
         ].map(({ href, label, icon: Icon }) => (
-          <Link key={href} href={href} className="flex flex-col items-center gap-1.5 rounded-lg border bg-card py-4 text-sm hover:bg-muted">
+          <Link key={href} href={href} className="flex flex-col items-center gap-1.5 py-3 text-sm hover:bg-muted">
             <Icon className="size-5 text-primary" /> {label}
           </Link>
         ))}
       </nav>
 
-      <Card title="Account" description={config.dataMode === "local" ? "You're using DuaVault in on-device mode." : undefined}>
+      <Card title={config.dataMode === "local" ? "On this device" : "Account"}>
         {config.dataMode === "local" ? (
           <div className="space-y-2 text-sm text-muted-foreground">
-            <p>Everything is stored in this browser&apos;s private storage. There is no account and nothing is uploaded.</p>
-            <p>Clearing site data removes your vault — export a backup from time to time.</p>
+            <p>Your vault stays in this browser. Export a backup before clearing site data.</p>
             {config.supabaseMisconfigured && (
               <p className="text-warning">Supabase mode was requested, but NEXT_PUBLIC_SUPABASE_URL / ANON_KEY are missing.</p>
             )}
@@ -124,7 +123,7 @@ export function ProfileView() {
       </Card>
 
       <Card title="Appearance">
-        <div className="inline-flex rounded-md border bg-muted/50 p-1" role="radiogroup" aria-label="Theme">
+        <div className="grid grid-cols-3 gap-2" role="radiogroup" aria-label="Theme">
           {THEMES.map(({ id, label, icon: Icon }) => (
             <button
               key={id}
@@ -133,8 +132,8 @@ export function ProfileView() {
               aria-checked={theme === id}
               onClick={() => setTheme(id)}
               className={cn(
-                "flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm transition-colors",
-                theme === id ? "bg-card font-medium shadow-sm" : "text-muted-foreground hover:text-foreground",
+                "flex flex-wrap items-center justify-center gap-1 rounded-lg border p-2 text-sm transition-colors",
+                theme === id ? "border-primary bg-card font-medium text-primary" : "text-muted-foreground hover:text-foreground",
               )}
             >
               <Icon className="size-4" /> {label}
@@ -145,12 +144,14 @@ export function ProfileView() {
 
       <Card
         title="Reminders"
-        description="Morning, evening and before-sleep duas get a reminder at the right time of day automatically. You can change it on any item."
+        description={config.dataMode === "local"
+          ? "Daily reminder times are saved on this device for preview only."
+          : "Morning, evening and before-sleep duas get a reminder at the right time of day automatically. You can change it on any item."}
       >
         {withReminders.length ? (
-          <ul className="mb-4 divide-y rounded-md border">
+          <ul className="mb-4 divide-y">
             {withReminders.map((i) => (
-              <li key={i.id} className="flex items-center gap-3 px-3 py-2 text-sm">
+              <li key={i.id} className="flex items-center gap-3 py-3 text-sm">
                 <Bell className="size-3.5 shrink-0 text-gold" />
                 <Link href={`/items/${i.id}`} className="min-w-0 flex-1 truncate hover:underline">
                   {i.title}
@@ -160,8 +161,9 @@ export function ProfileView() {
             ))}
           </ul>
         ) : (
-          <p className="mb-4 text-sm text-muted-foreground">No reminders yet. Save a morning or evening dua, or switch one on from any item.</p>
+          <p className="mb-4 text-sm text-muted-foreground">No reminders scheduled.</p>
         )}
+        {config.dataMode === "supabase" && <>
         <div className="flex flex-wrap gap-2">
           <Button variant="outline" disabled={!withReminders.length} onClick={() => downloadReminderCalendar(withReminders)}>
             <CalendarPlus /> Add all to my calendar
@@ -176,6 +178,7 @@ export function ProfileView() {
           The calendar file repeats daily and alerts you even when DuaVault is closed. While DuaVault is open, you&apos;ll also get a
           notification{permission === "denied" ? " (notifications are blocked in your browser settings)" : ""} and a card on Home.
         </p>
+        </>}
       </Card>
 
       <Card title="Daily dua" description="Choose when you'd like your daily dua.">
@@ -185,7 +188,7 @@ export function ProfileView() {
               id="daily-rem"
               checked={reminders.data.dailyReminderEnabled}
               onCheckedChange={async (on) => {
-                if (on && "Notification" in window && Notification.permission === "default") await Notification.requestPermission();
+                if (config.dataMode === "supabase" && on && "Notification" in window && Notification.permission === "default") await Notification.requestPermission();
                 await getRepository().saveReminderPreferences({ ...reminders.data!, dailyReminderEnabled: on });
               }}
             />

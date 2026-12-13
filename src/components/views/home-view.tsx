@@ -7,6 +7,7 @@ import { neverRevisited } from "@/core/schedule/daily";
 import { progressSummary, reviewQueue } from "@/core/schedule/srs";
 import { useCollections, useItems, usePractice, useProgress } from "@/lib/data/hooks";
 import { greeting } from "@/lib/format";
+import { SECONDARY_NAV } from "@/components/shell/nav-items";
 import { DailyCard } from "@/components/practice/daily-card";
 import { QuickUpload } from "@/components/upload/quick-upload";
 import { DueRemindersCard } from "@/components/reminders/due-reminders-card";
@@ -51,6 +52,14 @@ export function HomeView() {
           </p>
         )}
       </header>
+
+      <nav aria-label="More" className="flex flex-wrap justify-between gap-2 lg:hidden">
+        {SECONDARY_NAV.map(({ href, label, icon: Icon }) => (
+          <Link key={href} href={href} aria-label={label} className="grid size-11 place-items-center text-primary">
+            <Icon className="size-5" />
+          </Link>
+        ))}
+      </nav>
 
       {!loading && <DueRemindersCard items={all} now={new Date(now)} />}
 

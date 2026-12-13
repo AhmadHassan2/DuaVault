@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1983 793" preserveAspectRatio="none">
+  <!-- Follow the roofline and the inner gold arch of moonlit-courtyard.png. -->
+  <path d="M0 218 L344 396 V427 H447 V396
+           C447 305 474 250 556 199
+           C622 155 715 124 795 98
+           C885 70 962 47 991.5 18
+           C1021 47 1096 70 1184 98
+           C1262 124 1355 155 1421 199
+           C1503 250 1530 305 1530 396
+           V427 H1639 V396 L1983 218 V793 H0 Z"/>
+</svg>

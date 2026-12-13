@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
 import { requestNotificationPermission } from "@/lib/reminders";
+import { config } from "@/lib/config";
 
 /**
  * Daily reminder toggle. `suggested` is the time inferred from the content
@@ -51,7 +52,7 @@ export function ReminderControl({
           id={`${idPrefix}-reminder`}
           checked={on}
           onCheckedChange={(checked) => {
-            if (checked) void requestNotificationPermission();
+            if (checked && config.dataMode === "supabase") void requestNotificationPermission();
             onChange(checked ? (suggested ?? "07:00") : null);
           }}
         />

@@ -3,7 +3,7 @@ import { pickDailyItem, dailyWeight, neverRevisited } from "@/core/schedule/dail
 import { newProgress, review, reviewQueue } from "@/core/schedule/srs";
 import { findDuplicates } from "@/core/dedupe/dedupe";
 import { parseQuery, searchItems } from "@/core/search/search";
-import { buildReminderCalendar, dueReminders, suggestedReminderTime } from "@/core/schedule/reminders";
+import { buildReminderCalendar, dueReminders, nextReminder, suggestedReminderTime } from "@/core/schedule/reminders";
 import { makeItem, verse } from "./helpers";
 
 describe("spaced repetition", () => {
@@ -31,6 +31,22 @@ describe("spaced repetition", () => {
   it("review queue excludes cards that are not due", () => {
     const p = review(newProgress("a", now), "memorized", now);
     expect(reviewQueue([p], now)).toHaveLength(0);
+  });
+});
+
+describe("next daily reminder", () => {
+  const now = new Date(2026, 11, 31, 13, 15);
+  const morning = makeItem({ reminderTime: "07:30" });
+  const evening = makeItem({ reminderTime: "18:00" });
+
+  it("skips disabled reminders and compares the actual next occurrences", () => {
+    const disabled = makeItem({ reminderTime: null, recitationContext: "in the morning" });
+    expect(nextReminder([disabled], now)).toBeNull();
+    expect(nextReminder([disabled, morning, evening], now)).toEqual({ item: evening, at: new Date(2026, 11, 31, 18) });
+  });
+
+  it("rolls past times over to tomorrow in local time", () => {
+    expect(nextReminder([morning], now)?.at).toEqual(new Date(2027, 0, 1, 7, 30));
   });
 });
 

@@ -1,5 +1,5 @@
 /* DuaVault service worker — app-shell caching + Web Share Target handling. */
-const VERSION = "duavault-v1";
+const VERSION = "duavault-v5";
 const SHELL = ["/home", "/library", "/add", "/practice", "/profile", "/manifest.webmanifest", "/icons/icon.svg"];
 
 self.addEventListener("install", (event) => {
@@ -16,7 +16,7 @@ self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches
       .keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== VERSION && k !== "duavault-share").map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith("duavault-v") && k !== VERSION).map((k) => caches.delete(k))))
       .then(() => self.clients.claim()),
   );
 });

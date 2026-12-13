@@ -113,7 +113,7 @@ export function AuthView() {
           </TabsContent>
           <TabsContent value="link" className="space-y-3 pt-2">
             {linkSent ? (
-              <p className="rounded-lg bg-sage-soft px-3 py-3 text-sm text-forest">Check your inbox for a sign-in link.</p>
+              <p className="rounded-lg bg-secondary px-3 py-3 text-sm text-ink">Check your inbox for a sign-in link.</p>
             ) : (
               <Button className="w-full" onClick={magicLink} disabled={busy}>
                 <Mail /> Email me a sign-in link

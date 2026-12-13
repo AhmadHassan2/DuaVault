@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useDeferredValue, useEffect, useMemo, useState } from "react";
-import { BookMarked, Compass, Info, Search } from "lucide-react";
+import { ArrowUpRight, BookMarked, Info, Search } from "lucide-react";
 import { TOPIC_BY_SLUG } from "@/core/classify/topics";
 import { explainQuery, parseQuery, searchDocs, searchItems, type ParsedQuery, type SearchableDoc } from "@/core/search/search";
 import { stem } from "@/core/text/english";
@@ -10,7 +10,7 @@ import type { QuranVerse } from "@/core/verify/quran-matcher";
 import type { ReferenceEntry } from "@/core/types";
 import { useItems, useProgress } from "@/lib/data/hooks";
 import { getReferenceProvider } from "@/lib/references/static-provider";
-import { ArabicText, EmptyState, PageHeader, SectionHeading } from "@/components/common";
+import { ArabicText, PageHeader, SectionHeading } from "@/components/common";
 import { ItemCard } from "@/components/items/item-card";
 import { Input } from "@/components/ui/input";
 
@@ -87,37 +87,31 @@ export function FindView() {
   const explanation = parsed ? explainQuery(parsed) : null;
 
   return (
-    <div>
+    <div className="mx-auto max-w-3xl">
       <PageHeader
-        title="Find what you need"
-        description="Describe what you're going through or looking for. Your own saved items come first."
+        title="Search"
       />
       <div className="relative mb-3">
         <Search className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-muted-foreground" />
         <Input
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="e.g. “I'm feeling anxious about exams”"
-          className="h-14 rounded-lg pl-12 text-base shadow-sm"
+          placeholder="Search by text or situation"
+          className="h-14 rounded-lg pl-12 md:text-base"
           aria-label="Describe what you need"
           dir="auto"
           autoFocus
         />
       </div>
-      <div className="mb-8 flex flex-wrap gap-2">
-        {EXAMPLES.map((e) => (
-          <button key={e} type="button" onClick={() => setQuery(e)} className="rounded-md border bg-card px-3 py-1 text-sm text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground">
-            {e}
-          </button>
-        ))}
-      </div>
-
       {!parsed ? (
-        <EmptyState
-          icon={Compass}
-          title="Describe a situation or topic"
-          description="For example a feeling, a moment (“before travelling”) or a theme. Results come from keyword and topic matching — not religious rulings."
-        />
+        <div className="mt-8 divide-y">
+          {EXAMPLES.map((e) => (
+            <button key={e} type="button" onClick={() => setQuery(e)}
+              className="flex min-h-12 w-full items-center justify-between gap-2 py-3 text-left text-muted-foreground hover:text-primary">
+              {e} <ArrowUpRight className="size-4 shrink-0 text-primary" />
+            </button>
+          ))}
+        </div>
       ) : (
         <div className="space-y-10">
           {explanation && <p className="text-sm text-muted-foreground">{explanation}</p>}

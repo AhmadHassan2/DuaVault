@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Wordmark } from "@/components/shell/logo";
@@ -12,7 +13,8 @@ const STEPS = [
 ];
 
 export default function LandingPage() {
-  const startHref = config.dataMode === "supabase" ? "/auth" : "/home";
+  if (config.dataMode === "local") redirect("/home");
+  const startHref = "/auth";
   return (
     <div className="min-h-dvh">
       <header className="safe-top mx-auto flex max-w-5xl items-center justify-between border-b px-4 py-4 sm:px-6">
@@ -56,7 +58,7 @@ export default function LandingPage() {
         <section className="border-t py-16 text-center">
           <figure className="mx-auto max-w-xl">
             <blockquote>
-              <p lang="ar" dir="rtl" className="arabic text-[2.1rem] leading-[2.4] text-forest sm:text-[2.75rem]">
+              <p lang="ar" dir="rtl" className="arabic text-[2.1rem] leading-[2.4] text-ink sm:text-[2.75rem]">
                 أَلَا بِذِكْرِ ٱللَّهِ تَطْمَئِنُّ ٱلْقُلُوبُ
               </p>
               <p className="mt-5 font-display text-xl leading-relaxed text-foreground/80 italic sm:text-2xl">

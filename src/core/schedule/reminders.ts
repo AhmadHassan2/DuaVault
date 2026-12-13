@@ -12,6 +12,23 @@ export const SLOT_DEFAULTS: Record<ReminderSlot, { time: string; label: string; 
 /** How long after the reminder time an item keeps showing as "due now". */
 export const REMINDER_WINDOW_MINUTES = 4 * 60;
 
+/** Use calendar days so the next occurrence stays at local wall-clock time. */
+export function nextReminder(items: SavedItem[], now: Date) {
+  let next: { item: SavedItem; at: Date } | null = null;
+  for (const item of items) {
+    if (!item.reminderTime) continue;
+    const [hour, minute] = item.reminderTime.split(":").map(Number);
+    const at = new Date(now);
+    at.setHours(hour, minute, 0, 0);
+    if (at <= now) {
+      at.setDate(now.getDate() + 1);
+      at.setHours(hour, minute, 0, 0);
+    }
+    if (!next || at < next.at) next = { item, at };
+  }
+  return next;
+}
+
 /** Detects whether content is tied to a time of day (morning/evening adhkar, duas before sleep). */
 export function reminderSlotFor(item: Pick<SavedItem, "contentType" | "subcategory" | "tags">): ReminderSlot | null {
   if (item.contentType === "adhkar") {

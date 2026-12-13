@@ -53,6 +53,10 @@ export interface SavedItem {
   subcategory: string;
   arabicText: string;
   englishText: string;
+  /** Wording from the source or the reader, independent of the daily time. */
+  recitationContext?: string;
+  originalPaste?: string;
+  sampleScreenshot?: boolean;
   /** Only ever populated from a trusted dataset or typed by the user. */
   transliteration: string | null;
   /** Untouched OCR output, kept for provenance. */

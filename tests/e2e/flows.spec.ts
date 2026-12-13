@@ -21,7 +21,7 @@ async function freshVault(page: Page) {
 }
 
 async function saveTypedText(page: Page, text: string) {
-  await page.goto("/add");
+  await page.goto("/add?mode=library");
   await page.getByRole("tab", { name: /Type or paste text/ }).click();
   await page.getByTestId("manual-text").fill(text);
   await page.getByRole("button", { name: /Organize this text/ }).click();
@@ -49,6 +49,7 @@ test.describe("core flows (on-device mode)", () => {
     await expect(page.getByTestId("reading-card")).toContainText("My Lord, expand for me my breast");
     await page.getByRole("button", { name: /^Favorite$/ }).click();
     await expect(page.getByRole("button", { name: /Favorited/ })).toBeVisible();
+    await page.getByRole("button", { name: "More options" }).click();
     await page.getByRole("button", { name: /Mark as practiced/ }).click();
     await expect(page.getByRole("button", { name: /Practiced today/ })).toBeVisible();
 
@@ -66,7 +67,7 @@ test.describe("core flows (on-device mode)", () => {
     await page.getByRole("button", { name: /Familiar/ }).click();
     await expect(page.getByText(/Session complete/)).toBeVisible();
 
-    await page.goto("/home");
+    await page.goto("/practice");
     await expect(page.getByTestId("daily-card")).toContainText("Dua for");
   });
 
@@ -86,7 +87,7 @@ test.describe("core flows (on-device mode)", () => {
     await expect(page.getByTestId("find-results")).toContainText("Reminder: when you feel overwhelmed");
   });
 
-  test("morning adhkar get a morning reminder and show up on Home in the morning", async ({ page }) => {
+  test("library imports retain their morning adhkar reminder in Profile", async ({ page }) => {
     await page.clock.setFixedTime(new Date("2026-10-26T07:30:00"));
     await freshVault(page);
     await saveTypedText(page, "Morning adhkar — recite once in the morning after Fajr.\nأصبحنا وأصبح الملك لله");
@@ -95,11 +96,8 @@ test.describe("core flows (on-device mode)", () => {
     await page.getByRole("button", { name: /Save to library/ }).click();
     await expect(page.getByText("Saved to your library")).toBeVisible();
 
-    await page.goto("/home");
-    const due = page.getByTestId("due-reminders");
-    await expect(due).toContainText("Morning adhkar time");
-    await due.getByRole("button", { name: /Done/ }).click();
-    await expect(due).toHaveCount(0);
+    await page.goto("/profile");
+    await expect(page.getByText("07:00", { exact: true })).toBeVisible();
   });
 
   test("journal entries are private and separate", async ({ page }) => {
@@ -117,14 +115,21 @@ test.describe("core flows (on-device mode)", () => {
   test("navigation works", async ({ page }) => {
     await page.goto("/home");
     const nav = page.getByRole("navigation", { name: "Main" }).filter({ visible: true });
-    await nav.getByRole("link", { name: "Library" }).click();
+    // Next's development overlay can cover the mobile Vault link.
+    await page.addLocatorHandler(page.getByRole("button", { name: "Collapse issues badge" }), async (badge) => {
+      await badge.click();
+    });
+    await page.getByRole("main").getByRole("link", { name: "Library" }).click();
     await expect(page).toHaveURL(/\/library/);
-    await nav.getByRole("link", { name: "Add new" }).click();
-    await expect(page.getByRole("heading", { name: "Add to your vault" })).toBeVisible();
+    await nav.getByRole("link", { name: "Add dua" }).click();
+    await expect(page.getByRole("heading", { name: "Add dua" })).toBeVisible();
+    await page.getByRole("button", { name: "Close", exact: true }).click();
+    await expect(page).toHaveURL(/\/home/);
     await nav.getByRole("link", { name: "Practice" }).click();
     await expect(page.getByRole("heading", { name: "Practice", exact: true })).toBeVisible();
-    await nav.getByRole("link", { name: "Profile" }).click();
-    await expect(page.getByRole("heading", { name: /Profile/ })).toBeVisible();
+    await nav.getByRole("link", { name: "Vault", exact: true }).click();
+    await page.getByRole("main").getByRole("link", { name: "Settings" }).click();
+    await expect(page.getByRole("heading", { name: /Settings/ })).toBeVisible();
   });
 });
 
@@ -146,7 +151,8 @@ test.describe("real OCR", () => {
     await shotPage.close();
 
     await freshVault(page);
-    await page.goto("/add");
+    await page.goto("/library");
+    await page.getByRole("link", { name: "Import to library" }).click();
     await page.getByTestId("file-input").setInputFiles({ name: "screenshot.png", mimeType: "image/png", buffer: png });
     await expect(page.getByTestId("draft-editor")).toBeVisible({ timeout: 200_000 });
     await expect(page.getByLabel("Translation / text")).toHaveValue(/praise is due to Allah/i);

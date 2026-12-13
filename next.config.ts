@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Keep the development toolbar clear of the bottom navigation.
+  devIndicators: false,
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
