@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { ArrowUpRight, BookOpen, Search, SlidersHorizontal, X } from "lucide-react";
+import { ArrowUpRight, BookOpen, LayoutGrid, List, Search, SlidersHorizontal, X } from "lucide-react";
 import type { ContentType, SavedItem } from "@/core/types";
 import { TAXONOMY, getTypeDefinition } from "@/core/taxonomy";
 import { topicLabel } from "@/core/classify/topics";
@@ -29,6 +29,7 @@ export function LibraryView({ type }: { type?: ContentType }) {
   const items = useItems();
   const progress = useProgress();
   const [query, setQuery] = useState("");
+  const [layout, setLayout] = useState<"grid" | "list">("grid");
   const [filter, setFilter] = useState<Filter>(() => {
     const f = new URLSearchParams(window.location.search).get("filter");
     return FILTERS.some((x) => x.id === f) ? (f as Filter) : "all";
@@ -174,11 +175,22 @@ export function LibraryView({ type }: { type?: ContentType }) {
       ) : items.error ? (
         <p className="rounded-md border border-destructive/30 bg-destructive/5 p-4 text-sm">Couldn&apos;t load your library: {items.error.message}</p>
       ) : visible.length ? (
-        <div className="grid gap-x-10 sm:grid-cols-2" data-testid="library-grid">
-          {visible.map((item) => (
-            <ItemCard key={item.id} item={item} memorization={progressById.get(item.id)} />
-          ))}
-        </div>
+        <>
+          <div className="flex justify-end gap-1" role="group" aria-label="Library layout">
+            <Button variant={layout === "grid" ? "secondary" : "ghost"} size="icon" onClick={() => setLayout("grid")} aria-label="Grid view" aria-pressed={layout === "grid"}><LayoutGrid /></Button>
+            <Button variant={layout === "list" ? "secondary" : "ghost"} size="icon" onClick={() => setLayout("list")} aria-label="List view" aria-pressed={layout === "list"}><List /></Button>
+          </div>
+          <div className={layout === "grid" ? "grid gap-x-10 sm:grid-cols-2" : "divide-y"} data-testid="library-grid">
+            {visible.map((item) => layout === "grid" ? (
+              <ItemCard key={item.id} item={item} memorization={progressById.get(item.id)} />
+            ) : (
+              <Link key={item.id} href={`/items/${item.id}`} className="block py-4 hover:text-primary">
+                <span className="block truncate" dir="auto">{item.title}</span>
+                <span className="block truncate text-sm text-muted-foreground">{item.englishText || getTypeDefinition(item.contentType).singular}</span>
+              </Link>
+            ))}
+          </div>
+        </>
       ) : anyFilter ? (
         <EmptyState
           icon={Search}

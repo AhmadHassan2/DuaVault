@@ -24,7 +24,7 @@ pnpm install --frozen-lockfile
 pnpm dev --port 3036 --hostname localhost
 ```
 
-Open [DuaVault](http://localhost:3036/home). For a phone preview in Chrome on macOS, open DevTools with **⌘⌥I**, then press **⌘⇧M** and select a phone or set the viewport to **390 × 844**. Keep the terminal running to see edits as you save.
+Open the [landing page](http://localhost:3036/) and select **Open vault**, or go directly to [My Vault](http://localhost:3036/home). For a phone preview in Chrome on macOS, open DevTools with **⌘⌥I**, then press **⌘⇧M** and select a phone or set the viewport to **390 × 844**. Keep the terminal running to see edits as you save.
 
 Press **Ctrl+C** to stop. To reopen your local vault, run just the development command and use the same browser profile and URL. If the vault looks empty, check the port and browser profile before clearing anything.
 

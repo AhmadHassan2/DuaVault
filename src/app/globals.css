@@ -189,6 +189,14 @@
   .vault-page {
     @apply mx-auto w-full max-w-2xl pb-6 [overflow-wrap:anywhere];
   }
+  .horse-film {
+    /* The rider sits left of center in both the video and the poster. */
+    mask-image:
+      radial-gradient(ellipse 63% 65% at 44% 51%, #000 48%, #000a 70%, transparent 100%),
+      linear-gradient(to right, transparent, #000 19% 74%, transparent),
+      linear-gradient(to bottom, transparent, #000 21% 78%, transparent);
+    mask-composite: intersect;
+  }
   .vault-courtyard {
     --roofline: url("/courtyard-outline.svg");
     mask-image: var(--roofline);

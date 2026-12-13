@@ -1,84 +1,78 @@
 import Link from "next/link";
-import { redirect } from "next/navigation";
-import { ArrowRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { ArrowDown, ArrowUpRight, BookOpen, ImagePlus, LockKeyhole, Plus, Repeat2 } from "lucide-react";
+import { HorseFilm } from "@/components/landing/horse-film";
+import { ReadingPreview } from "@/components/landing/reading-preview";
 import { Wordmark } from "@/components/shell/logo";
+import { ThemeToggle } from "@/components/theme/theme-toggle";
+import { Button } from "@/components/ui/button";
 import { config } from "@/lib/config";
 
-const STEPS = [
-  { title: "Save it", body: "Add the screenshot you took on Instagram, TikTok or YouTube. The text is read on your device." },
-  { title: "Check it", body: "The Arabic is compared with trusted datasets. When a source can't be confirmed, DuaVault says so." },
-  { title: "Find it", body: "Items are filed as duas, adhkar, verses, hadith or reminders, and can be searched by situation." },
-  { title: "Practise it", body: "A daily dua from your own library, reminders at the right time of day, and flashcards for memorizing." },
+const steps = [
+  { icon: ImagePlus, title: "Save a dua", body: "Add a screenshot or paste text. Check the wording and choose a category." },
+  { icon: BookOpen, title: "Read at your pace", body: "Adjust the Arabic text size or hide the English as you read." },
+  { icon: Repeat2, title: "Practice from memory", body: "Revisit a saved dua with flashcards and track your progress." },
 ];
 
 export default function LandingPage() {
-  if (config.dataMode === "local") redirect("/home");
-  const startHref = "/auth";
+  const local = config.dataMode === "local";
   return (
-    <div className="min-h-dvh">
-      <header className="safe-top mx-auto flex max-w-5xl items-center justify-between border-b px-4 py-4 sm:px-6">
-        <Wordmark />
-        <Link href={startHref} className="text-sm font-medium hover:underline">
-          {config.dataMode === "supabase" ? "Sign in" : "Open app"}
-        </Link>
+    <div className="safe-top mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+      <header className="flex items-center justify-between gap-2 py-4 sm:py-6">
+        <Wordmark className="max-sm:gap-1 max-sm:[&>span]:text-xl" />
+        <nav aria-label="Main navigation" className="flex items-center gap-1 sm:gap-4">
+          <ThemeToggle />
+          <Button asChild variant="secondary" className="px-3 sm:px-5">
+            <Link href={local ? "/home" : "/auth"}>{local ? "Open vault" : "Sign in"} <ArrowUpRight className="max-[360px]:hidden" /></Link>
+          </Button>
+        </nav>
       </header>
-
-      <main className="mx-auto max-w-5xl px-4 sm:px-6">
-        <section className="max-w-2xl pt-16 pb-20 sm:pt-24">
-          <h1 className="text-[2.5rem] leading-[1.1] font-medium sm:text-[3.4rem]">
-            A home for the duas you keep screenshotting.
-          </h1>
-          <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">
-            DuaVault turns the Islamic posts saved in your camera roll into an organised library you&apos;ll actually return to — to read,
-            memorize and practise.
-          </p>
-          <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
-            <Button asChild size="lg" className="h-11 px-5 text-[0.95rem]">
-              <Link href={startHref}>
-                Get started <ArrowRight />
-              </Link>
-            </Button>
-            <p className="text-sm text-muted-foreground">Free. No account needed. Your data stays on your device.</p>
+      <main>
+        <section className="grid items-center gap-4 pb-16 sm:pb-20 lg:grid-cols-[42%_58%] lg:gap-0 lg:pt-12 lg:pb-28">
+          <HorseFilm src="/videos/horse-rider.mp4" poster="/videos/horse-rider-poster.webp" />
+          <div className="relative text-center lg:col-start-1 lg:row-start-1 lg:text-left">
+            <h1 className="text-[clamp(2.75rem,12vw,4rem)] leading-[1.02] font-bold tracking-[-0.05em] lg:text-[clamp(4rem,6vw,5rem)]">
+              Your duas,<br /><span className="text-primary">close at hand.</span>
+            </h1>
+            <p className="mx-auto mt-5 max-w-sm text-lg leading-relaxed text-balance text-muted-foreground lg:mx-0 lg:text-xl">
+              Turn the duas in your camera roll into a personal collection you can read and practice.
+            </p>
+            <div className="mt-7 flex flex-wrap items-center justify-center gap-3 sm:gap-5 lg:justify-start">
+              <Button asChild size="lg" className="h-13 w-full justify-between gap-5 px-5 text-base font-semibold sm:w-auto">
+                <Link href={local ? "/add" : "/auth"}>Add a dua <Plus className="size-5" /></Link>
+              </Button>
+              <Button asChild variant="ghost" size="lg" className="text-base">
+                <a href="#preview">Try a preview <ArrowDown /></a>
+              </Button>
+            </div>
           </div>
         </section>
-
-        <section className="border-t py-12">
-          <ol className="grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
-            {STEPS.map(({ title, body }, i) => (
-              <li key={title}>
-                <p className="text-sm text-muted-foreground tabular-nums">{String(i + 1).padStart(2, "0")}</p>
-                <h2 className="mt-1 text-xl font-medium">{title}</h2>
-                <p className="mt-1.5 text-[0.95rem] leading-relaxed text-muted-foreground">{body}</p>
-              </li>
-            ))}
-          </ol>
+        <section id="your-daily-pause" aria-label="Explore DuaVault" className="grid items-center gap-12 border-t py-12 sm:py-20 lg:grid-cols-2 lg:gap-20">
+          <div className="mx-auto w-full max-w-lg lg:order-last">
+            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">How DuaVault works</h2>
+            <ol className="mt-8 space-y-7">
+              {steps.map(({ icon: Icon, title, body }) => (
+                <li key={title} className="flex gap-4">
+                  <Icon aria-hidden="true" className="mt-1 size-6 shrink-0 text-primary" strokeWidth={1.6} />
+                  <div>
+                    <h3 className="text-xl font-semibold">{title}</h3>
+                    <p className="mt-1 max-w-sm leading-relaxed text-muted-foreground">{body}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <ReadingPreview />
         </section>
-
-        <section className="border-t py-16 text-center">
-          <figure className="mx-auto max-w-xl">
-            <blockquote>
-              <p lang="ar" dir="rtl" className="arabic text-[2.1rem] leading-[2.4] text-ink sm:text-[2.75rem]">
-                أَلَا بِذِكْرِ ٱللَّهِ تَطْمَئِنُّ ٱلْقُلُوبُ
-              </p>
-              <p className="mt-5 font-display text-xl leading-relaxed text-foreground/80 italic sm:text-2xl">
-                “Unquestionably, by the remembrance of Allah hearts are assured.”
-              </p>
-            </blockquote>
-            <figcaption className="mt-4 text-sm text-muted-foreground">
-              Quran 13:28
-              <span className="mt-1 block text-xs text-muted-foreground/70">Arabic: Tanzil · Translation: Saheeh International</span>
-            </figcaption>
-          </figure>
-        </section>
-
-        <footer className="border-t py-8 text-sm leading-relaxed text-muted-foreground">
-          <p className="max-w-2xl">
-            DuaVault uses on-device text recognition and simple, transparent rules — not a chatbot. It never invents references, grades or
-            translations, tells you when a source can&apos;t be verified, and does not issue religious rulings.
-          </p>
-        </footer>
       </main>
+      <footer className="flex flex-wrap items-center justify-between gap-4 border-t py-7 text-sm text-muted-foreground">
+        <span className="flex items-center gap-2">
+          <LockKeyhole className="size-4 shrink-0" aria-hidden="true" />
+          {local ? "Your vault stays in this browser on this device." : "Your personal vault is private to your account."}
+        </span>
+        <Link className="inline-flex min-h-11 items-center gap-2 font-semibold text-primary hover:underline" href={local ? "/home" : "/auth"}>
+          Open DuaVault <ArrowUpRight className="size-4" />
+        </Link>
+      </footer>
     </div>
   );
 }

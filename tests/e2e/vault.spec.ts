@@ -4,6 +4,7 @@ import sample from "../../src/components/upload/sample-dua.json";
 test("sample, daily schedule, edit, filter and disable", async ({ page }) => {
   await page.clock.setFixedTime(new Date("2026-10-26T08:30:00"));
   await page.goto("/");
+  await page.getByRole("link", { name: "Open vault", exact: true }).click();
   await expect(page.getByText("Your vault is empty")).toBeVisible();
   await page.getByRole("link", { name: /Try a sample screenshot/ }).click();
   await expect(page.getByLabel("Arabic text", { exact: true })).toHaveValue(sample.arabicText);

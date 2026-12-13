@@ -25,6 +25,14 @@ export function JournalView() {
       <p className="mb-6 flex items-center gap-2 text-sm text-muted-foreground">
         <Lock className="size-3.5" /> Private entries stay separate from your library.
       </p>
+      <details className="mb-4">
+        <summary className="cursor-pointer py-3 text-sm text-primary">Writing prompts</summary>
+        {["Blessings I am grateful to Allah for", "Dua for my family", "What I am asking Allah for"].map((prompt) => (
+          <Link key={prompt} href={`/journal/new?prompt=${encodeURIComponent(prompt)}`} className="block py-3 text-sm hover:text-primary">
+            {prompt}
+          </Link>
+        ))}
+      </details>
       {journal.loading ? (
         <div className="space-y-3">
           {[0, 1].map((i) => (

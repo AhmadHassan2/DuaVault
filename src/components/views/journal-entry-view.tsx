@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useParams, useRouter } from "next/navigation";
+import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { ArrowLeft, ArrowUpRight, Loader2, Lock, Trash2 } from "lucide-react";
@@ -24,8 +24,11 @@ const EMPTY: Draft = { title: "", body: "", arabicText: "", topic: "", reminderE
 export function JournalEntryView() {
   const { id } = useParams<{ id: string }>();
   const router = useRouter();
+  const searchParams = useSearchParams();
   const isNew = id === "new";
-  const [draft, setDraft] = useState<Draft | null>(isNew ? EMPTY : null);
+  const [draft, setDraft] = useState<Draft | null>(() =>
+    isNew ? { ...EMPTY, title: (searchParams.get("prompt") ?? "").slice(0, 200) } : null
+  );
   const [saving, setSaving] = useState(false);
   const [missing, setMissing] = useState(false);
 
