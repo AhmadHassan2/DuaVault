@@ -5,13 +5,15 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
-import { ArrowUpRight, Bell, ChevronRight, ClipboardPaste, Ellipsis, Folder, ImagePlus, Library, NotebookPen, Plus, RefreshCw, Search, Settings } from "lucide-react";
+import { ArrowUpRight, Bell, ChevronRight, ClipboardPaste, Ellipsis, Folder, ImagePlus, Library, NotebookPen, RefreshCw, Search, Settings } from "lucide-react";
 import type { SavedItem } from "@/core/types";
 import { dateKey, pickDailyItem } from "@/core/schedule/daily";
 import { nextReminder } from "@/core/schedule/reminders";
 import { getTypeDefinition, subcategoryLabel } from "@/core/taxonomy";
 import { useItems } from "@/lib/data/hooks";
 import { addToMemorization, markPracticed } from "@/lib/actions";
+import { Landscape, Bookplate } from "@/components/shell/landscape";
+import { Wordmark } from "@/components/shell/logo";
 import { ArabicText } from "@/components/common";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
@@ -35,10 +37,10 @@ function FeaturedDua({ items, now }: { items: SavedItem[]; now: Date }) {
   }
 
   return (
-    <section aria-label="Featured dua" className="pt-4">
+    <section aria-label="Featured dua" className="pt-5">
       <TurningPage id={item.id} turn={items.length > 1 ? turn : undefined}>
         <Link href={`/items/${item.id}`} aria-label={`Read ${item.title}`} className="block px-1 pb-1 focus-visible:outline-offset-[-2px]!">
-          <h2 dir="auto" className="mb-2 text-center text-[1.625rem] leading-tight">{item.title}</h2>
+          <h2 dir="auto" className="mb-3 text-center text-3xl leading-tight sm:text-4xl">{item.title}</h2>
           <ReadingText item={item} preview />
           <span className="mt-3 flex items-center justify-center gap-1 text-sm font-medium text-primary">
             Read in full <ArrowUpRight className="size-4" />
@@ -89,7 +91,7 @@ function DuaIndex({ duas }: { duas: SavedItem[] }) {
   return (
     <section className="min-w-0 pt-4 lg:pt-0">
       <div className="flex items-center justify-between gap-3">
-        <h2 className="text-[1.625rem]">My duas</h2>
+        <h2 className="text-4xl">My duas</h2>
         <div className="flex gap-1 text-muted-foreground lg:hidden">
           <Button variant="ghost" size="icon" asChild><Link aria-label="Collections" href="/collections"><Folder className="size-5" /></Link></Button>
           <Button variant="ghost" size="icon" asChild><Link aria-label="Journal" href="/journal"><NotebookPen className="size-5" /></Link></Button>
@@ -119,9 +121,9 @@ function DuaIndex({ duas }: { duas: SavedItem[] }) {
         <ul aria-label="Saved duas" className="divide-y">
           {visible.map((dua) => (
             <li key={dua.id}>
-              <Link className="group block py-5" href={`/items/${dua.id}`}>
+              <Link className="group block py-6" href={`/items/${dua.id}`}>
                 <div className="flex items-center gap-2">
-                  <h3 dir="auto" className="min-w-0 flex-1 text-[1.375rem] leading-tight group-hover:text-primary">{dua.title}</h3>
+                  <h3 dir="auto" className="min-w-0 flex-1 text-2xl leading-tight group-hover:text-primary">{dua.title}</h3>
                   {dua.reminderTime && <Bell aria-label="Reminder set" className="size-4 text-primary" />}
                   <ChevronRight className="size-4 shrink-0 text-muted-foreground" />
                 </div>
@@ -142,17 +144,15 @@ function EmptyVault() {
   const router = useRouter();
   const input = useRef<HTMLInputElement>(null);
   return (
-    <section className="mx-auto max-w-sm pt-8 text-center lg:max-w-xl lg:pt-6">
-      <h2 className="text-[1.75rem] leading-tight lg:text-[2.5rem] lg:tracking-[-0.04em]">
-        <span className="lg:hidden">Your vault is empty</span>
-        <span className="hidden lg:inline">Save your first dua</span>
-      </h2>
-      <p className="mx-auto mt-2 max-w-[17rem] leading-relaxed text-muted-foreground lg:max-w-none lg:text-lg">
-        <span className="lg:hidden">Save a screenshot or paste a dua you’d like to read again.</span>
-        <span className="hidden lg:inline">Keep the duas you find in one place, ready to read again.</span>
+    <section className="mx-auto w-full max-w-3xl text-center">
+      <Bookplate />
+      <h1 className="mt-5 text-[clamp(2.5rem,5.6vw,5.25rem)]! leading-[1.1]! tracking-[-0.055em]">
+        Save your <em className="font-normal text-primary">first dua</em>
+      </h1>
+      <p className="mx-auto mt-3 max-w-sm text-base leading-relaxed text-balance text-muted-foreground sm:max-w-md sm:text-lg">
+        Keep the duas you find in screenshots and notes close at hand.
       </p>
-      <Button asChild variant="page" className="mt-7 lg:hidden"><Link href="/add">Add dua <Plus /></Link></Button>
-      <div className="mt-7 hidden justify-center gap-3 lg:flex">
+      <div className="mx-auto mt-7 flex max-w-xs flex-col justify-center gap-3 sm:max-w-none sm:flex-row">
         <input hidden type="file" ref={input} accept={ACCEPTED_IMAGES} onChange={(event) => {
           const file = event.target.files?.[0];
           if (!file) return;
@@ -163,7 +163,7 @@ function EmptyVault() {
         <Button size="lg" className="gap-3 px-6 text-base font-semibold" onClick={() => input.current?.click()}>
           <ImagePlus className="size-5" /> Choose screenshot
         </Button>
-        <Button asChild variant="outline" size="lg" className="gap-3 px-6 text-base dark:border-border dark:bg-card">
+        <Button asChild variant="outline" size="lg" className="gap-3 px-6 text-base">
           <Link href="/add?paste=1"><ClipboardPaste className="size-5" /> Paste text</Link>
         </Button>
       </div>
@@ -190,49 +190,55 @@ export function VaultView() {
 
   const duas = data?.filter((item) => item.contentType === "dua") ?? [];
   const next = nextReminder(duas, now);
+  const firstSave = !error && !loading && !duas.length;
   return (
-    <div className="vault-page lg:max-w-none">
-      <header className="vault-header mb-4 flex items-center justify-between gap-2 lg:hidden">
+    <div className={firstSave ? "first-save" : "vault-page lg:max-w-none"}>
+      <header className={cn("vault-header mb-3 flex items-center justify-between gap-2 lg:hidden",
+        firstSave && "safe-top mx-4 mb-0 mt-3")}>
         <Button variant="ghost" size="icon" asChild>
-          <Link href="/find" aria-label="Search"><Search className="size-[21px]" /></Link>
+          <Link href="/find" aria-label="Search"><Search className="size-5" /></Link>
         </Button>
-        <div className="text-center">
-          <h1 className="text-[1.875rem] font-extrabold tracking-[-0.045em]" aria-label="My Vault">DuaVault</h1>
-          <p className="mt-1 text-sm text-muted-foreground">{date.format(now)}</p>
-        </div>
+        <Link href="/" aria-label="DuaVault start page"><Wordmark className="[&_svg]:size-7" /></Link>
         <Button variant="ghost" size="icon" asChild>
-          <Link href="/profile" aria-label="Settings"><Settings className="size-[21px]" /></Link>
+          <Link href="/profile" aria-label="Settings"><Settings className="size-5" /></Link>
         </Button>
       </header>
-      <h1 className="sr-only max-lg:hidden">My Vault</h1>
-      <div className={cn("mx-auto", duas.length ? "lg:grid lg:grid-cols-[1.15fr_1fr] lg:gap-10 xl:gap-14" : "vault-intro max-lg:max-w-xl")}>
-        <div className="min-w-0">
-          {(["moonlit", "dawn"] as const).map((scene) => (
-            <Image
-              key={scene}
-              src={`/${scene}-courtyard.png`}
-              alt=""
-              width={1983}
-              height={793}
-              sizes={duas.length ? "(max-width: 640px) calc(100vw - 40px), 576px" : "(max-width: 640px) calc(100vw - 40px), (max-width: 1023px) 576px, 768px"}
-              className={cn("vault-courtyard h-auto w-full", scene === "moonlit" ? "hidden dark:block" : "dark:hidden")}
-            />
-          ))}
-          {error ? (
-            <div role="alert" className="my-8">Couldn’t open your vault. <Button variant="link" onClick={reload}>Try again</Button></div>
-          ) : loading ? (
-            <div role="status" aria-label="Opening your vault" className="mt-6 h-32 animate-pulse rounded-lg bg-muted" />
-          ) : !duas.length ? (
-            <EmptyVault />
-          ) : (
+      {error ? (
+        <div role="alert" className="my-8">Couldn’t open your vault. <Button variant="link" onClick={reload}>Try again</Button></div>
+      ) : loading ? (
+        <div role="status" aria-label="Opening your vault" className="mt-6 h-32 animate-pulse rounded-lg bg-muted" />
+      ) : firstSave ? (
+        <>
+          <EmptyVault />
+          <div className="mx-auto flex items-center gap-4 text-sm text-muted-foreground sm:gap-8 lg:hidden">
+            <Link className="py-3" href="/library">Library</Link>
+            <Link className="py-3" href="/collections">Collections</Link>
+            <Link className="py-3" href="/journal">Journal</Link>
+          </div>
+          <Landscape />
+        </>
+      ) : (
+        <div className="grid gap-8 lg:grid-cols-[1.18fr_1fr] lg:gap-14 xl:gap-20">
+          <div className="min-w-0">
+            <h1 className="sr-only">My Vault</h1>
+            <p className="mb-3 text-center text-sm text-muted-foreground">{date.format(now)}</p>
+            {(["moonlit", "dawn"] as const).map((scene) => (
+              <Image
+                key={scene}
+                src={`/${scene}-courtyard.png`}
+                alt=""
+                width={1983}
+                height={793}
+                sizes={"(max-width: 640px) calc(100vw - 40px), 576px"}
+                className={cn("vault-courtyard h-auto w-full", scene === "moonlit" ? "hidden dark:block" : "dark:hidden")}
+              />
+            ))}
             <FeaturedDua key={dateKey(now)} items={duas} now={now} />
-          )}
-        </div>
-        {duas.length ? (
-          <div className="min-w-0 lg:border-l lg:pl-10 xl:pl-14">
+          </div>
+          <div className="min-w-0 lg:pt-4">
             {next && (
-              <Link href={`/items/${next.item.id}`} className="mt-3 flex items-center gap-3 rounded-xl bg-card px-3 py-2.5 hover:bg-muted lg:mt-0 lg:mb-6 lg:border lg:p-4">
-                <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-secondary text-gold"><Bell className="size-5" /></span>
+              <Link href={`/items/${next.item.id}`} className="mb-6 flex items-center gap-4 rounded-2xl border bg-card p-4 hover:border-primary">
+                <span className="grid size-10 shrink-0 place-items-center rounded-full bg-accent text-primary"><Bell className="size-5" /></span>
                 <div className="min-w-0 flex-1">
                   <p className="text-sm text-muted-foreground">Next reminder · {next.at.toDateString() === now.toDateString() ? "Today" : "Tomorrow"} at {time.format(next.at)}</p>
                   <p dir="auto" className="mt-1 truncate font-medium">{next.item.title}</p>
@@ -242,23 +248,8 @@ export function VaultView() {
             )}
             <DuaIndex duas={duas} />
           </div>
-        ) : (
-          <div className="mx-auto mt-8 grid max-w-sm grid-cols-3 gap-3 border-t pt-5 text-sm text-muted-foreground lg:hidden">
-            {[
-              { label: "Library", href: "/library", icon: Library },
-              { label: "Collections", href: "/collections", icon: Folder },
-              { label: "Journal", href: "/journal", icon: NotebookPen },
-            ].map(({ label, href, icon: Icon }) => (
-              <Link className="group flex flex-col items-center gap-2 hover:text-primary" key={href} href={href}>
-                <span className="grid size-11 place-items-center rounded-xl bg-secondary text-secondary-foreground group-hover:bg-primary group-hover:text-primary-foreground">
-                  <Icon className="size-5" />
-                </span>
-                {label}
-              </Link>
-            ))}
-          </div>
-        )}
-      </div>
+        </div>
+      )}
     </div>
   );
 }

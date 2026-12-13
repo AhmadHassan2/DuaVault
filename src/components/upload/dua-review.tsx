@@ -29,7 +29,7 @@ export function OriginalScreenshot({ url, isSample, expanded = false }: {
           {expanded && (
             <span className="w-full rounded-xl bg-muted p-3">
               {/* eslint-disable-next-line @next/next/no-img-element -- original local image */}
-              <img src={url} alt={title} className="mx-auto max-h-[38dvh] rounded-md object-contain" />
+              <img src={url} alt={title} className="mx-auto max-h-[38dvh] lg:max-h-[65dvh] rounded-md object-contain" />
             </span>
           )}
         </button>
@@ -113,7 +113,7 @@ export function DuaReview({ fields, onChange, onBack, onSaved, item, screenshot,
   }
 
   return (
-    <form className="vault-page review-page" onSubmit={save}>
+    <form className={`vault-page review-page ${imageUrl ? "lg:max-w-5xl" : ""}`} onSubmit={save}>
       <fieldset disabled={saving} className="min-w-0 space-y-5">
         <div>
           <Button type="button" className="-ml-2 text-muted-foreground" variant="ghost" onClick={onBack}>
@@ -121,47 +121,55 @@ export function DuaReview({ fields, onChange, onBack, onSaved, item, screenshot,
           </Button>
           <h1 className="mt-3">{item ? "Edit dua" : "Review & Save"}</h1>
         </div>
-        {imageUrl && <OriginalScreenshot url={imageUrl} isSample={isSample} expanded />}
-        {originalPaste !== undefined && (
-          <details>
-            <summary className="cursor-pointer py-3 font-medium text-primary">Original pasted text</summary>
-            <p dir="auto" className="bg-muted p-4 leading-loose whitespace-pre-wrap">{originalPaste}</p>
-          </details>
-        )}
-        <div className="space-y-2">
-          <label htmlFor="dua-title" className="font-medium">Title</label>
-          <Input id="dua-title" dir="auto" required value={fields.title} onChange={(e) => update({ title: e.target.value })} />
-        </div>
-        <div className="space-y-2">
-          <label htmlFor="dua-arabic" className="font-medium">Arabic text</label>
-          <Textarea id="dua-arabic" lang="ar" dir="rtl" className="arabic min-h-32 p-3 text-right text-2xl leading-[2.15] md:text-3xl"
-            value={fields.arabicText} onChange={(e) => update({ arabicText: e.target.value })} />
-        </div>
-        <div className="space-y-2">
-          <label htmlFor="dua-english" className="font-medium">English text</label>
-          <Textarea id="dua-english" dir="ltr" lang="en" className="min-h-24 leading-relaxed md:text-base"
-            value={fields.englishText} onChange={(e) => update({ englishText: e.target.value })} />
-          <p className="text-sm text-muted-foreground">Include Arabic, English or both.</p>
-        </div>
-        <div className="space-y-2">
-          <label htmlFor="dua-category" className="font-medium">Category</label>
-          <select id="dua-category" className="block w-full rounded-lg border px-3" value={fields.subcategory}
-            onChange={(e) => update({ subcategory: e.target.value })}>
-            {getTypeDefinition("dua").subcategories.map(({ slug, label }) => <option key={slug} value={slug}>{label}</option>)}
-          </select>
-        </div>
-        <div className="space-y-2">
-          <label htmlFor="dua-context" className="font-medium">Recitation context (optional)</label>
-          <Textarea id="dua-context" dir="auto" className="leading-loose md:text-base" placeholder="When to recite, as written in the source"
-            value={fields.recitationContext ?? ""} onChange={(e) => update({ recitationContext: e.target.value })} />
-        </div>
-        <DailyReminder value={fields.reminderTime} onChange={(reminderTime) => update({ reminderTime })} />
-        <div className="sticky bottom-0 z-10 bg-background pt-3 pb-[max(1rem,env(safe-area-inset-bottom))]">
-          {error && <p role="alert" className="mb-3 text-destructive">{error}</p>}
-          <Button variant="page" type="submit" aria-live="polite">
-            {saved ? "Saved" : saving ? "Saving…" : item ? "Save changes" : "Save to vault"}
-            {saved ? <Check /> : <ArrowUpRight />}
-          </Button>
+        <div className={imageUrl ? "grid gap-6 lg:grid-cols-[.85fr_1.15fr] lg:items-start lg:gap-12" : ""}>
+          {imageUrl && (
+            <div className="min-w-0 lg:sticky lg:top-6">
+              <OriginalScreenshot url={imageUrl} isSample={isSample} expanded />
+            </div>
+          )}
+          <div className="min-w-0 space-y-5">
+            {originalPaste !== undefined && (
+              <details>
+                <summary className="cursor-pointer py-3 font-medium text-primary">Original pasted text</summary>
+                <p dir="auto" className="rounded-xl bg-muted p-4 leading-loose whitespace-pre-wrap">{originalPaste}</p>
+              </details>
+            )}
+            <div className="space-y-2">
+              <label htmlFor="dua-title" className="font-medium">Title</label>
+              <Input id="dua-title" dir="auto" required value={fields.title} onChange={(e) => update({ title: e.target.value })} />
+            </div>
+            <div className="space-y-2">
+              <label htmlFor="dua-arabic" className="font-medium">Arabic text</label>
+              <Textarea id="dua-arabic" lang="ar" dir="rtl" className="arabic min-h-32 p-3 text-right text-2xl leading-[2.15] md:text-3xl"
+                value={fields.arabicText} onChange={(e) => update({ arabicText: e.target.value })} />
+            </div>
+            <div className="space-y-2">
+              <label htmlFor="dua-english" className="font-medium">English text</label>
+              <Textarea id="dua-english" dir="ltr" lang="en" className="min-h-24 leading-relaxed md:text-base"
+                value={fields.englishText} onChange={(e) => update({ englishText: e.target.value })} />
+              <p className="text-sm text-muted-foreground">Include Arabic, English or both.</p>
+            </div>
+            <div className="space-y-2">
+              <label htmlFor="dua-category" className="font-medium">Category</label>
+              <select id="dua-category" className="block w-full rounded-lg border px-3" value={fields.subcategory}
+                onChange={(e) => update({ subcategory: e.target.value })}>
+                {getTypeDefinition("dua").subcategories.map(({ slug, label }) => <option key={slug} value={slug}>{label}</option>)}
+              </select>
+            </div>
+            <div className="space-y-2">
+              <label htmlFor="dua-context" className="font-medium">Recitation context (optional)</label>
+              <Textarea id="dua-context" dir="auto" className="leading-loose md:text-base" placeholder="When to recite, as written in the source"
+                value={fields.recitationContext ?? ""} onChange={(e) => update({ recitationContext: e.target.value })} />
+            </div>
+            <DailyReminder value={fields.reminderTime} onChange={(reminderTime) => update({ reminderTime })} />
+            <div className="sticky bottom-0 z-10 bg-background pt-3 pb-[max(1rem,env(safe-area-inset-bottom))]">
+              {error && <p role="alert" className="mb-3 text-destructive">{error}</p>}
+              <Button variant="page" type="submit" aria-live="polite">
+                {saved ? "Saved" : saving ? "Saving…" : item ? "Save changes" : "Save to vault"}
+                {saved ? <Check /> : <ArrowUpRight />}
+              </Button>
+            </div>
+          </div>
         </div>
       </fieldset>
     </form>

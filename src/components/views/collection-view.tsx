@@ -116,12 +116,12 @@ export function CollectionView() {
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {members.map((item) => (
             <div key={item.id} className="group relative">
-              <ItemCard item={item} memorization={progressById.get(item.id)} />
+              <ItemCard className="[&>div:first-child]:pr-9" item={item} memorization={progressById.get(item.id)} />
               <button
                 type="button"
                 aria-label={`Remove ${item.title} from collection`}
                 onClick={() => getRepository().setCollectionMembership(c.id, item.id, false)}
-                className="absolute top-3 right-3 grid size-7 place-items-center rounded-full bg-background/90 text-muted-foreground opacity-100 shadow-sm transition-opacity hover:text-foreground sm:opacity-0 sm:group-hover:opacity-100"
+                className="absolute top-2 right-2 grid size-10 place-items-center rounded-full bg-background/90 text-muted-foreground opacity-100 shadow-sm transition-opacity hover:text-foreground sm:opacity-0 sm:group-hover:opacity-100 sm:focus-visible:opacity-100"
               >
                 <X className="size-3.5" />
               </button>

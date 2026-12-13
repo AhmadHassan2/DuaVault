@@ -137,7 +137,7 @@ export function MemorizeView() {
           animate={{ opacity: 1, x: 0 }}
           exit={{ opacity: 0, x: -24 }}
           transition={{ duration: 0.22 }}
-          className="min-h-80 [overflow-wrap:anywhere] sm:px-8"
+          className="paper-card min-h-80 p-5 text-center [overflow-wrap:anywhere] sm:p-10"
           data-testid="flashcard"
         >
           <p className="text-sm text-muted-foreground capitalize">{prog.state}</p>
@@ -170,7 +170,7 @@ export function MemorizeView() {
               {RATINGS.map(({ rating, label }) => {
                 const days = review(prog, rating).intervalDays;
                 return (
-                  <Button key={rating} variant="outline" className="h-auto flex-col gap-1 px-1 py-3 text-center whitespace-normal hover:border-primary"
+                  <Button key={rating} variant="outline" className="h-auto flex-col gap-1 rounded-xl px-1 py-3 text-center whitespace-normal hover:border-primary"
                     onClick={() => rate(rating)}>
                     <span>{label}</span>
                     <span className="text-xs font-normal text-primary">{days === 1 ? "Tomorrow" : `In ${days} days`}</span>

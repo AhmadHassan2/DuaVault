@@ -20,14 +20,26 @@ function apply(pref: ThemePreference) {
   const dark = pref === "dark" || (pref === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
   document.documentElement.classList.toggle("dark", dark);
   document.documentElement.style.colorScheme = dark ? "dark" : "light";
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#0e1c1b" : "#fbf7ef");
+}
+
+function subscribe(callback: () => void) {
+  const media = matchMedia("(prefers-color-scheme: dark)");
+  const update = () => {
+    if (read() === "system") apply("system");
+  };
+  apply(read());
+  listeners.add(callback);
+  media.addEventListener("change", update);
+  return () => {
+    listeners.delete(callback);
+    media.removeEventListener("change", update);
+  };
 }
 
 export function useTheme() {
   const theme = useSyncExternalStore(
-    (cb) => {
-      listeners.add(cb);
-      return () => listeners.delete(cb);
-    },
+    subscribe,
     read,
     () => DEFAULT_THEME,
   );

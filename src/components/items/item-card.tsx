@@ -29,7 +29,7 @@ export function ItemCard({
     <Link
       href={`/items/${item.id}`}
       className={cn(
-        "group flex h-full min-w-0 flex-col gap-2 border-t py-5 [overflow-wrap:anywhere] transition-colors hover:border-primary/60 focus-visible:ring-3 focus-visible:ring-ring/40 focus-visible:outline-none",
+        "paper-card group flex h-full min-w-0 flex-col gap-2 p-5 [overflow-wrap:anywhere] transition-colors hover:border-primary/60 focus-visible:ring-3 focus-visible:ring-ring/40 focus-visible:outline-none",
         className,
       )}
     >
@@ -37,9 +37,9 @@ export function ItemCard({
         <TypeLabel item={item} />
         {item.isFavorite && <Heart className="size-4 shrink-0 fill-gold text-gold" aria-label="Favorite" />}
       </div>
-      <h3 className="line-clamp-2 font-display text-2xl leading-snug font-medium group-hover:text-primary">{item.title}</h3>
+      <h3 dir="auto" className="line-clamp-2 font-display text-2xl leading-snug font-medium group-hover:text-primary">{item.title}</h3>
       {item.arabicText && (
-        <p lang="ar" dir="rtl" className="arabic line-clamp-2 text-right text-xl leading-[2] text-foreground/90">
+        <p lang="ar" dir="rtl" className="arabic line-clamp-2 text-right text-2xl leading-[2] text-foreground/90">
           {item.arabicText}
         </p>
       )}

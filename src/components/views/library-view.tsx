@@ -65,13 +65,32 @@ export function LibraryView({ type }: { type?: ContentType }) {
   const counts = new Map(TAXONOMY.map((t) => [t.type, all.filter((i) => i.contentType === t.type).length]));
   const anyFilter = filter !== "all" || tag !== "any" || subcategory !== "any" || query.trim();
 
+  if (!type && !items.loading && !items.error && !all.length) {
+    return (
+      <div className="vault-page lg:max-w-5xl">
+        <PageHeader title="Library" />
+        <EmptyState
+          landscape
+          icon={BookOpen}
+          title="Start your library"
+          description="Keep verses, duas and other readings together. Import a screenshot or add text to begin."
+          action={
+            <Button size="lg" asChild>
+              <Link href="/add?mode=library">Import to library <ArrowUpRight /></Link>
+            </Button>
+          }
+        />
+      </div>
+    );
+  }
+
   return (
-    <div className="vault-page lg:max-w-4xl">
+    <div className="vault-page lg:max-w-5xl">
       <PageHeader
         title={def ? def.label : "Library"}
         description={def ? def.description : undefined}
         actions={
-          <Button asChild variant="link">
+          <Button asChild variant="outline">
             <Link href="/add?mode=library">Import to library <ArrowUpRight /></Link>
           </Button>
         }
@@ -95,12 +114,12 @@ export function LibraryView({ type }: { type?: ContentType }) {
 
       <div className="mb-6 space-y-3">
         <div className="relative">
-          <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
+          <Search className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-muted-foreground" />
           <Input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search in Arabic or English…"
-            className="h-10 pl-9"
+            className="h-12 rounded-full pl-11"
             dir="auto"
             aria-label="Search your library"
           />
@@ -113,8 +132,8 @@ export function LibraryView({ type }: { type?: ContentType }) {
               onClick={() => setFilter(f.id)}
               aria-pressed={filter === f.id}
               className={cn(
-                "rounded-md px-2 py-1 text-sm transition-colors",
-                filter === f.id ? "bg-secondary font-medium text-primary" : "text-muted-foreground hover:text-foreground",
+                "rounded-full px-3 py-1 text-sm transition-colors",
+                filter === f.id ? "bg-accent font-medium text-accent-foreground" : "text-muted-foreground hover:text-foreground",
               )}
             >
               {f.label}
@@ -167,7 +186,7 @@ export function LibraryView({ type }: { type?: ContentType }) {
       </div>
 
       {items.loading ? (
-        <div className="grid gap-x-10 sm:grid-cols-2">
+        <div className="grid gap-5 sm:grid-cols-2">
           {[0, 1, 2, 3, 4, 5].map((i) => (
             <ItemCardSkeleton key={i} />
           ))}
@@ -180,7 +199,7 @@ export function LibraryView({ type }: { type?: ContentType }) {
             <Button variant={layout === "grid" ? "secondary" : "ghost"} size="icon" onClick={() => setLayout("grid")} aria-label="Grid view" aria-pressed={layout === "grid"}><LayoutGrid /></Button>
             <Button variant={layout === "list" ? "secondary" : "ghost"} size="icon" onClick={() => setLayout("list")} aria-label="List view" aria-pressed={layout === "list"}><List /></Button>
           </div>
-          <div className={layout === "grid" ? "grid gap-x-10 sm:grid-cols-2" : "divide-y"} data-testid="library-grid">
+          <div className={layout === "grid" ? "grid gap-5 sm:grid-cols-2" : "divide-y"} data-testid="library-grid">
             {visible.map((item) => layout === "grid" ? (
               <ItemCard key={item.id} item={item} memorization={progressById.get(item.id)} />
             ) : (

@@ -260,9 +260,9 @@ function LibraryImport() {
   };
 
   return (
-    <div>
+    <div className="mx-auto max-w-5xl">
       <PageHeader
-        title="Add to your vault"
+        title="Import to library"
         description="Upload screenshots of duas, verses, hadith or reminders. Text is read on your device, and nothing is saved until you've reviewed it."
       />
 
@@ -289,12 +289,12 @@ function LibraryImport() {
               addFiles(files, files.map((f) => f.name));
             }}
             className={cn(
-              "flex flex-col items-center rounded-lg border border-dashed border-foreground/20 px-6 py-10 text-center transition-colors",
+              "flex flex-col items-center rounded-2xl border border-dashed border-input bg-card px-5 py-12 text-center transition-colors",
               dragging && "border-primary bg-secondary",
             )}
           >
-            <ScanText className="size-6 text-muted-foreground" strokeWidth={1.6} />
-            <p className="mt-3 font-medium">Drop screenshots here</p>
+            <ScanText className="size-10 text-primary" strokeWidth={1.6} />
+            <p className="mt-4 font-display text-3xl font-medium">Drop screenshots here</p>
             <p className="mt-1 text-sm text-muted-foreground">PNG, JPG, WebP or HEIC · several at once is fine</p>
             <div className="mt-5 flex flex-wrap justify-center gap-2">
               <Button onClick={() => fileInput.current?.click()}>

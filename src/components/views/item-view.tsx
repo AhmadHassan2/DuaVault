@@ -214,7 +214,7 @@ function ItemDetail({ id }: { id: string }) {
   );
 
   return (
-    <div className={reading ? "vault-page" : "mx-auto max-w-3xl"}>
+    <div className={reading ? "vault-page full-reading" : "mx-auto max-w-3xl"}>
       {reading ? (
         <DuaReading item={it} imageUrl={screenshotUrl} onEdit={() => { setEditing(true); window.scrollTo(0, 0); }}>
           {actions}

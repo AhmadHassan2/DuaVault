@@ -37,7 +37,18 @@ export function HorseFilm({ src, poster }: { src: string; poster: string }) {
   }, []);
 
   return (
-    <div className="relative -mx-5 sm:mx-auto sm:w-full sm:max-w-2xl lg:col-start-2 lg:row-start-1 lg:-ml-10 lg:w-[calc(100%+5rem)] lg:max-w-none">
+    <div className="horse-frame relative mx-auto w-full max-w-[min(30rem,50svh)] lg:col-start-2 lg:row-start-1 lg:max-w-[36rem] lg:justify-self-end">
+      <svg viewBox="0 0 560 484" fill="none" aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 w-full text-gold">
+        <defs>
+          <clipPath id="horse-arch" clipPathUnits="objectBoundingBox">
+            <path d="M.037 1V.46C.037 .17 .38 .16 .5 .042C.62 .16 .963 .17 .963 .46V1Z" />
+          </clipPath>
+        </defs>
+        <g stroke="currentColor">
+          <path d="M11 475V221C11 72 210 70 280 8C350 70 549 72 549 221V475" />
+          <path d="M5 475V221C5 68 210 62 280 2C350 62 555 68 555 221V475" opacity=".55" />
+        </g>
+      </svg>
       <video
         ref={video}
         src={src}
@@ -49,7 +60,7 @@ export function HorseFilm({ src, poster }: { src: string; poster: string }) {
         playsInline
         preload="metadata"
         aria-label="A man riding a galloping horse through a green valley at dawn"
-        className="horse-film aspect-[3/2] w-full object-cover object-[38%_center] sm:aspect-video"
+        className="horse-film aspect-[560/484] w-full object-cover object-[30%_center]"
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
         onError={() => setUnavailable(true)}
@@ -57,7 +68,7 @@ export function HorseFilm({ src, poster }: { src: string; poster: string }) {
       {!unavailable && (
         <button
           type="button"
-          className="absolute right-5 bottom-2 grid size-11 place-items-center rounded-xl bg-card text-foreground hover:bg-secondary focus-visible:outline-2 focus-visible:outline-ring sm:right-10"
+          className="absolute right-6 bottom-1 grid size-11 place-items-center rounded-full border bg-card text-foreground hover:bg-secondary focus-visible:outline-2 focus-visible:outline-ring sm:right-10"
           aria-label={playing ? "Pause horse animation" : "Play horse animation"}
           onClick={() => {
             const player = video.current;

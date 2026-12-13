@@ -29,7 +29,7 @@ export function DuaReading({ item, imageUrl, onEdit, children }: {
   }
   return (
     <>
-      <div className="reader-tools mb-9 flex items-center justify-between gap-1">
+      <div className="reader-tools mb-5 flex items-center justify-between gap-1">
         <Button asChild variant="ghost" className="-ml-3 text-muted-foreground">
           <Link href="/home"><ArrowLeft /> Vault</Link>
         </Button>
@@ -52,12 +52,12 @@ export function DuaReading({ item, imageUrl, onEdit, children }: {
         </div>
       </div>
       <TurningPage id={item.id} turn={multiple ? turn : undefined}>
-        <article data-testid="reading-card">
+        <article className="paper-card px-5 py-8 sm:px-12 sm:py-12" data-testid="reading-card">
           <p className="mb-3 text-center text-sm font-medium text-primary">{subcategoryLabel("dua", item.subcategory)}</p>
           <h1 dir="auto" className="mb-7 text-center">{item.title}</h1>
           <ReadingText item={item} />
           {(item.sourceText || item.verification.referenceLabel) && (
-            <p className="mt-4 text-sm text-muted-foreground">
+            <p className="mt-6 text-center text-sm text-muted-foreground">
               {item.sampleScreenshot ? "Sample source" : "Source"} · {item.sourceText || item.verification.referenceLabel}
             </p>
           )}

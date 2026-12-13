@@ -1,12 +1,12 @@
 # DuaVault
 
-DuaVault opens to a reading from your saved duas. Swipe to another dua, tap the heart to favorite it, or use **Aa** to adjust Arabic size and English visibility. The list below the reading filters by category or favorites.
+DuaVault opens to a reading from your saved duas. Swipe to another dua, tap the heart to favorite it, or use **Aa** to adjust Arabic size and English visibility. Filter by category or favorites beside the reading on desktop or below it on mobile. Switch the day and night artwork in **Settings → Appearance**.
 
 ## Try the local prototype
 
-1. Open **Vault** and tap the **+** button.
+1. From **Vault**, select **Add dua** on desktop or **+** on mobile. An empty vault also offers screenshot and paste shortcuts.
 2. Choose **Try a sample screenshot** for a prefilled example. Its image and text come from `public/sample-dua.png` and `src/components/upload/sample-dua.json`. Choose your own screenshot for manual transcription, or paste text to preserve the original.
-3. Review the Arabic or English, add a title, and pick a category. Recitation context is optional and independent of the daily reminder.
+3. Compare the original screenshot with the Arabic or English, add a title, and pick a category. The source appears beside the form on desktop and above it on phones. Recitation context is optional and independent of the daily reminder.
 4. Tap **Save to vault**. Open **Daily reminder** to see the lock screen preview. Use **More options** to edit, check the screenshot, or add a dua to memorization.
 
 Local entries, screenshots, and daily times stay in IndexedDB in the same browser profile and origin. Keep the hostname and port the same between sessions. The prototype uses a fixture for the sample and previews reminders without delivering notifications.

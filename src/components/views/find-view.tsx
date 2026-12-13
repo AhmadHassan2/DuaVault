@@ -89,7 +89,7 @@ export function FindView() {
   return (
     <div className="mx-auto max-w-3xl">
       <PageHeader
-        title="Search"
+        title="Search" description="Find a passage by its words, topic or meaning."
       />
       <div className="relative mb-3">
         <Search className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-muted-foreground" />
@@ -97,17 +97,17 @@ export function FindView() {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search by text or situation"
-          className="h-14 rounded-lg pl-12 md:text-base"
+          className="h-14 rounded-full pl-12 md:text-lg"
           aria-label="Describe what you need"
           dir="auto"
           autoFocus
         />
       </div>
       {!parsed ? (
-        <div className="mt-8 divide-y">
+        <div className="mt-8 grid gap-x-8 sm:grid-cols-2">
           {EXAMPLES.map((e) => (
             <button key={e} type="button" onClick={() => setQuery(e)}
-              className="flex min-h-12 w-full items-center justify-between gap-2 py-3 text-left text-muted-foreground hover:text-primary">
+              className="flex min-h-12 w-full items-center justify-between gap-2 border-b py-4 text-left text-muted-foreground hover:text-primary">
               {e} <ArrowUpRight className="size-4 shrink-0 text-primary" />
             </button>
           ))}
@@ -119,7 +119,7 @@ export function FindView() {
           <section>
             <SectionHeading title="From your vault" />
             {saved.length ? (
-              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-testid="find-results">
+              <div className="grid gap-4 sm:grid-cols-2" data-testid="find-results">
                 {saved.slice(0, 12).map((h) => (
                   <ItemCard key={h.item.id} item={h.item} memorization={progressById.get(h.item.id)} />
                 ))}

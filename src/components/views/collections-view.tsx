@@ -50,7 +50,7 @@ export function NewCollectionDialog({ trigger }: { trigger: React.ReactNode }) {
             <Input id="col-name" value={name} maxLength={80} onChange={(e) => setName(e.target.value)} autoFocus />
             <div className="flex flex-wrap gap-1.5 pt-1">
               {IDEAS.map((idea) => (
-                <button key={idea} type="button" onClick={() => setName(idea)} className="rounded-full border px-2.5 py-0.5 text-xs text-muted-foreground hover:text-foreground">
+                <button key={idea} type="button" onClick={() => setName(idea)} className="min-h-10 rounded-full border px-3 py-1 text-sm text-muted-foreground hover:text-foreground">
                   {idea}
                 </button>
               ))}
@@ -77,31 +77,31 @@ export function CollectionsView() {
   const byId = new Map((items.data ?? []).map((i) => [i.id, i]));
 
   return (
-    <div className="vault-page">
+    <div className="vault-page lg:max-w-5xl">
       <PageHeader
         title="Collections"
         actions={collections.data?.length ? (
           <NewCollectionDialog
             trigger={
-              <Button variant="link">
-                <Plus /> New
+              <Button>
+                <Plus /> New collection
               </Button>
             }
           />
         ) : null}
       />
       {collections.loading ? (
-        <div className="divide-y">
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {[0, 1, 2].map((i) => (
             <div key={i} className="paper-card h-36 animate-pulse" />
           ))}
         </div>
       ) : collections.data?.length ? (
-        <div className="divide-y">
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {collections.data.map((c) => {
             const first = c.itemIds.map((id) => byId.get(id)).find(Boolean);
             return (
-              <Link key={c.id} href={`/collections/${c.id}`} className="block space-y-2 py-5 hover:text-primary">
+              <Link key={c.id} href={`/collections/${c.id}`} className="paper-card flex min-h-44 flex-col gap-2 p-5 hover:border-primary hover:text-primary">
                 <h2 className="flex items-center gap-3 text-2xl"><FolderHeart className="size-5 shrink-0 text-primary" /> {c.name}</h2>
                 {c.description && <p className="line-clamp-2 text-sm text-muted-foreground">{c.description}</p>}
                 {first?.arabicText && (
@@ -118,9 +118,10 @@ export function CollectionsView() {
         </div>
       ) : (
         <EmptyState
+          landscape
           icon={FolderHeart}
-          title="No collections yet"
-          description="Try “Duas for my parents”, “Before exams” or “Ramadan”."
+          title="Group your readings"
+          description="Create a collection for a person, a season or a moment you want to come back to."
           action={
             <NewCollectionDialog
               trigger={

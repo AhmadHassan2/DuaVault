@@ -1,5 +1,6 @@
 "use client";
 
+import { Landscape } from "@/components/shell/landscape";
 import { useState } from "react";
 import { ArrowUpRight, Bell, ChevronRight } from "lucide-react";
 import { toast } from "sonner";
@@ -66,7 +67,7 @@ export function DuaReminder({ item }: { item: SavedItem }) {
       setOpen(next);
     }}>
       <SheetTrigger asChild>
-        <button type="button" className="mt-7 flex w-full items-center gap-3 border-y py-5 text-left">
+        <button type="button" className="paper-card mt-5 flex w-full items-center gap-3 p-5 hover:border-primary text-left">
           <Bell className="size-5 text-primary" /> <span className="flex-1 font-medium">Daily reminder</span>
           <span className="text-muted-foreground">{item.reminderTime ? formatTime(item.reminderTime) : "Off"}</span>
           <ChevronRight className="size-4 text-muted-foreground" />
@@ -84,8 +85,9 @@ export function DuaReminder({ item }: { item: SavedItem }) {
           )}
         </fieldset>
         <h2 className="mt-2 text-xl">Lock screen preview</h2>
-        <div className="rounded-2xl border bg-secondary px-3 py-5">
-          <div className="mx-auto max-w-[350px] rounded-2xl bg-card px-4 py-3 text-sm" data-testid="notification-preview">
+        <div className="relative isolate overflow-hidden rounded-2xl border bg-secondary px-3 pt-6 pb-14">
+          <Landscape className="preview-scene" />
+          <div className="mx-auto max-w-[350px] rounded-2xl bg-card/95 px-4 py-3 text-sm" data-testid="notification-preview">
             <div className="flex items-center justify-between text-muted-foreground">
               <span className="flex items-center gap-1.5"><Bell className="size-3.5" /> DuaVault</span>
               {previewTime && <span>{previewTime}</span>}

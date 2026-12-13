@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
@@ -32,10 +33,10 @@ import { cn } from "@/lib/utils";
 
 function Card({ title, children, description }: { title: string; description?: string; children: React.ReactNode }) {
   return (
-    <section className="border-t pt-6">
-      <h2 className="text-xl font-medium">{title}</h2>
+    <section className="paper-card p-5 sm:p-7">
+      <h2 className="text-2xl font-medium">{title}</h2>
       {description && <p className="mt-1 text-sm text-muted-foreground">{description}</p>}
-      <div className="mt-4">{children}</div>
+      <div className="mt-3">{children}</div>
     </section>
   );
 }
@@ -79,7 +80,7 @@ export function ProfileView() {
   };
 
   return (
-    <div className="vault-page space-y-6">
+    <div className="vault-page space-y-5 lg:max-w-3xl">
       <PageHeader title="Settings" className="mb-0 border-0 pb-0" />
 
       <nav className="grid grid-cols-3 gap-2 lg:hidden" aria-label="More">
@@ -93,6 +94,27 @@ export function ProfileView() {
           </Link>
         ))}
       </nav>
+
+      <Card title="Appearance">
+        <div className="grid grid-cols-3 gap-2 sm:gap-4" role="radiogroup" aria-label="Theme">
+          {THEMES.map(({ id, label, icon: Icon }) => (
+            <label key={id} className={cn(
+              "relative cursor-pointer overflow-hidden rounded-xl border text-sm has-focus-visible:ring-2 has-focus-visible:ring-primary has-focus-visible:ring-offset-2",
+              theme === id ? "border-primary bg-accent font-semibold text-accent-foreground" : "text-muted-foreground hover:border-primary",
+            )}>
+              <input type="radio" name="theme" value={id} className="sr-only" checked={theme === id} onChange={() => setTheme(id)} />
+              <span aria-hidden="true" className="relative block h-16 sm:h-24">
+                {id !== "dark" && <Image alt="" src="/dawn-valley.png" sizes="210px" className="object-cover object-right" fill />}
+                {id !== "light" && <Image alt="" src="/moonlit-valley.png" sizes="210px" fill
+                  className={cn("object-cover object-right", id === "system" && "[clip-path:inset(0_0_0_50%)]")} />}
+              </span>
+              <span className="flex min-h-11 flex-wrap items-center justify-center gap-1.5">
+                <Icon className="hidden size-4 min-[400px]:block" /> {label}
+              </span>
+            </label>
+          ))}
+        </div>
+      </Card>
 
       <Card title={config.dataMode === "local" ? "On this device" : "Account"}>
         {config.dataMode === "local" ? (
@@ -120,26 +142,6 @@ export function ProfileView() {
             </Button>
           </div>
         )}
-      </Card>
-
-      <Card title="Appearance">
-        <div className="grid grid-cols-3 gap-2" role="radiogroup" aria-label="Theme">
-          {THEMES.map(({ id, label, icon: Icon }) => (
-            <button
-              key={id}
-              type="button"
-              role="radio"
-              aria-checked={theme === id}
-              onClick={() => setTheme(id)}
-              className={cn(
-                "flex flex-wrap items-center justify-center gap-1 rounded-lg border p-2 text-sm transition-colors",
-                theme === id ? "border-primary bg-card font-medium text-primary" : "text-muted-foreground hover:text-foreground",
-              )}
-            >
-              <Icon className="size-4" /> {label}
-            </button>
-          ))}
-        </div>
       </Card>
 
       <Card
@@ -202,7 +204,7 @@ export function ProfileView() {
               aria-label="Daily reminder time"
             />
             <p className="w-full text-xs text-muted-foreground">
-              Saved as a preference. Delivering scheduled notifications needs push or a native app, which aren&apos;t set up yet.
+              This saves your preferred time. Scheduled notifications are unavailable.
             </p>
           </div>
         )}
@@ -224,7 +226,7 @@ export function ProfileView() {
               <p className="text-muted-foreground">
                 {status ? (
                   <>
-                    Quran dataset not installed. Run <code className="rounded bg-muted px-1">pnpm fetch:quran</code> to enable Quran verification.
+                    Quran verification is unavailable on this device.
                   </>
                 ) : (
                   "Checking…"
@@ -244,7 +246,7 @@ export function ProfileView() {
               </ul>
             ) : (
               <p className="text-muted-foreground">
-                No hadith or dua datasets imported. Use <code className="rounded bg-muted px-1">pnpm import:references</code> with a vetted dataset.
+                No hadith or dua references installed.
               </p>
             )}
           </li>
@@ -292,8 +294,7 @@ export function ProfileView() {
       <Card title="About">
         <div className="space-y-2 text-sm text-muted-foreground">
           <p>
-            Text recognition runs in your browser with Tesseract. Categories come from transparent keyword rules, not an AI model, so they
-            can be wrong — you always review before saving.
+            Library imports use on-device text recognition and keywords to suggest categories. Check the text and category before saving.
           </p>
           <p>DuaVault never invents references, grades, translations or transliterations, and does not issue religious rulings.</p>
           <p>

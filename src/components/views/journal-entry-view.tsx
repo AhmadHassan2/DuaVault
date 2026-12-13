@@ -70,7 +70,8 @@ export function JournalEntryView() {
       <Link href="/journal" className="mb-4 inline-flex min-h-11 items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
         <ArrowLeft className="size-4" /> Journal
       </Link>
-      <div className="space-y-5 border-t pt-5">
+      <h1 className="mb-5">{isNew ? "New entry" : "Edit entry"}</h1>
+      <div className="paper-card space-y-5 p-5 sm:p-8">
         <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
           <Lock className="size-3" /> Private journal
         </p>
@@ -87,7 +88,7 @@ export function JournalEntryView() {
           onChange={(e) => setDraft({ ...draft, body: e.target.value })}
           placeholder="O Allah… / Today I reflected on…"
           aria-label="Entry"
-          className="min-h-56 resize-y border-0 bg-transparent px-0 font-display text-lg leading-relaxed shadow-none focus-visible:ring-0 dark:bg-transparent"
+          className="min-h-56 resize-y rounded-none border-x-0 border-y bg-transparent px-0 py-4 font-display text-xl leading-relaxed shadow-none focus-visible:ring-0 dark:bg-transparent"
         />
         <div className="space-y-1.5">
           <Label htmlFor="j-ar">In Arabic (optional)</Label>

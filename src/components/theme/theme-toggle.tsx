@@ -16,8 +16,8 @@ export function ThemeToggle() {
         setTheme(isDark ? "light" : "dark");
       }}
     >
-      <Sun aria-hidden="true" className="hidden size-4 dark:block" />
-      <Moon aria-hidden="true" className="size-4 dark:hidden" />
+      <Sun aria-hidden="true" className="hidden size-5 dark:block" />
+      <Moon aria-hidden="true" className="size-5 dark:hidden" />
     </Button>
   );
 }

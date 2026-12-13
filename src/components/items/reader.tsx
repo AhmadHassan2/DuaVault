@@ -101,9 +101,14 @@ export function ReadingText({ item, preview = false }: { item: SavedItem; previe
       {item.transliteration && !preview && <p className="text-center leading-loose italic">{item.transliteration}</p>}
       {item.englishText && (english || !item.arabicText) && (
         <>
-          {item.arabicText && <div className="mx-auto h-px w-12 bg-primary/60" />}
+          {item.arabicText && <div aria-hidden="true" className="mx-auto flex w-24 items-center gap-2 text-primary">
+            <span className="h-px flex-1 bg-current opacity-40" />
+            <span className="size-1.5 rotate-45 border border-current" />
+            <span className="h-px flex-1 bg-current opacity-40" />
+          </div>}
           <p lang="en" dir="ltr" className={cn("mx-auto max-w-prose whitespace-pre-wrap text-foreground/85",
-            item.arabicText ? "text-[1.0625rem] leading-relaxed" : "font-display text-2xl leading-relaxed",
+            item.arabicText ? "font-display text-xl leading-relaxed sm:text-[1.375rem]" : "font-display text-2xl leading-relaxed",
+            item.englishText.length < 240 && "text-center",
             preview && "line-clamp-3 text-center")}>{item.englishText}</p>
         </>
       )}

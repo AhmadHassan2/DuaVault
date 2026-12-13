@@ -31,9 +31,10 @@ export function DailyCard({
   if (!item) {
     return (
       <EmptyState
+        landscape
         icon={Sunrise}
-        title="No daily dua yet"
-        description="Save a dua to start practicing."
+        title="Your daily reading"
+        description="Save a dua to read it here each day or practice it with flashcards."
         action={
           <Button asChild variant="page">
             <Link href="/add">Add dua <Plus /></Link>
@@ -48,7 +49,7 @@ export function DailyCard({
   const practicedToday = item.practiceCount > 0 && item.lastReviewedAt && new Date(item.lastReviewedAt).toDateString() === new Date().toDateString();
 
   return (
-    <section aria-label="Today's dua" className={cn("text-center", className)} data-testid="daily-card">
+    <section aria-label="Today's dua" className={cn("paper-card min-w-0 p-5 text-center sm:p-9", className)} data-testid="daily-card">
       <AnimatePresence mode="wait">
         <motion.div
           key={item.id}

@@ -1,3 +1,4 @@
+import { Landscape } from "@/components/shell/landscape";
 import type { LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -15,10 +16,10 @@ export function PageHeader({
   className?: string;
 }) {
   return (
-    <header className={cn("mb-8 flex flex-wrap items-end justify-between gap-4 border-b pb-5", className)}>
+    <header className={cn("mb-8 flex flex-wrap items-center justify-between gap-4 sm:mb-10", className)}>
       <div className="min-w-0">
-        <h1 className="text-[2rem] leading-tight font-medium sm:text-[2.4rem]">{title}</h1>
-        {description && <p className="mt-1.5 max-w-prose text-[0.95rem] text-muted-foreground">{description}</p>}
+        <h1 className="text-[2.5rem] leading-[1.08] font-medium tracking-[-0.045em] sm:text-[3.25rem]">{title}</h1>
+        {description && <p className="mt-2 max-w-prose text-base leading-relaxed text-muted-foreground">{description}</p>}
       </div>
       {actions && <div className="flex shrink-0 items-center gap-2">{actions}</div>}
     </header>
@@ -28,7 +29,7 @@ export function PageHeader({
 export function SectionHeading({ title, action, className }: { title: string; action?: React.ReactNode; className?: string }) {
   return (
     <div className={cn("mb-3 flex items-baseline justify-between gap-3", className)}>
-      <h2 className="text-xl font-medium">{title}</h2>
+      <h2 className="text-[1.625rem] font-medium">{title}</h2>
       {action}
     </div>
   );
@@ -36,23 +37,26 @@ export function SectionHeading({ title, action, className }: { title: string; ac
 
 export function EmptyState({
   icon: Icon,
+  landscape = false,
   title,
   description,
   action,
   className,
 }: {
   icon: LucideIcon;
+  landscape?: boolean;
   title: string;
   description?: React.ReactNode;
   action?: React.ReactNode;
   className?: string;
 }) {
   return (
-    <div className={cn("rounded-lg border px-6 py-12 text-center", className)}>
-      <Icon className="mx-auto mb-3 size-5 text-muted-foreground" strokeWidth={1.6} />
-      <h3 className="text-lg font-medium">{title}</h3>
-      {description && <p className="mx-auto mt-1 max-w-sm text-sm text-muted-foreground">{description}</p>}
-      {action && <div className="mt-5">{action}</div>}
+    <div className={cn("empty-state mx-auto flex max-w-lg flex-col items-center py-12 text-center sm:py-16", className)}>
+      <Icon className="mb-6 size-12 text-primary" strokeWidth={1.2} aria-hidden="true" />
+      <h3 className="text-3xl font-medium">{title}</h3>
+      {description && <p className="mx-auto mt-2 max-w-sm leading-relaxed text-muted-foreground">{description}</p>}
+      {action && <div className="mt-6">{action}</div>}
+      {landscape && <Landscape className="empty-landscape" />}
     </div>
   );
 }

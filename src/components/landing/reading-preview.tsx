@@ -56,31 +56,31 @@ export function ReadingPreview() {
 
   return (
     <div id="preview" className="mx-auto w-full max-w-lg scroll-mt-8 max-lg:row-start-1">
-      <section aria-label="Interactive library preview" className="rounded-2xl bg-card p-4 text-foreground sm:p-7">
-        <div className="grid grid-cols-2 gap-2" role="group" aria-label="Preview mode">
+      <section aria-label="Interactive library preview" className="rounded-3xl border bg-card p-4 text-foreground sm:p-8">
+        <div className="mx-auto grid max-w-xs grid-cols-2 gap-1 rounded-full bg-muted p-1" role="group" aria-label="Preview mode">
           {(["read", "memorize"] as const).map((value) => (
-            <button key={value} type="button" aria-pressed={mode === value} onClick={() => { setMode(value); setRevealed(false); }} className={cn("min-h-11 cursor-pointer rounded-lg px-2 text-base font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring", mode === value ? "bg-secondary text-secondary-foreground" : "text-muted-foreground hover:text-foreground")}>
+            <button key={value} type="button" aria-pressed={mode === value} onClick={() => { setMode(value); setRevealed(false); }} className={cn("min-h-11 cursor-pointer rounded-full px-2 text-base font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring", mode === value ? "bg-card text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground")}>
               {value === "read" ? "Read" : "Practice"}
             </button>
           ))}
         </div>
         <div className="flex flex-col items-center gap-5 py-8 text-center" aria-live="polite">
-          <span className="text-xl font-bold">{dua.title}</span>
-          <div className="flex min-h-16 w-full items-center justify-center">
+          <span className="font-display text-3xl font-medium tracking-tight">{dua.title}</span>
+          <div className="flex min-h-12 w-full items-center justify-center">
           <p lang="ar" dir="rtl" className="arabic w-full px-1 text-3xl text-ink sm:text-4xl">{dua.arabic}</p>
           </div>
-          <div className="flex min-h-16 w-full items-center justify-center">
+          <div className="flex min-h-12 w-full items-center justify-center">
           {mode === "read" || revealed ? (
-            <p className="max-w-sm text-lg leading-relaxed text-balance text-muted-foreground">“{dua.translation}”</p>
+            <p className="max-w-sm font-display text-2xl leading-snug text-balance text-muted-foreground">“{dua.translation}”</p>
           ) : (
-            <Button variant="outline" className="min-h-12 rounded-lg px-5 text-base" onClick={() => setRevealed(true)}>Reveal translation <BookOpen aria-hidden="true" /></Button>
+            <Button variant="outline" className="min-h-12 rounded-full px-5 text-base" onClick={() => setRevealed(true)}>Reveal translation <BookOpen aria-hidden="true" /></Button>
           )}
           </div>
         </div>
         <div className="mb-5 flex items-center justify-between gap-2" role="group" aria-label="Browse duas">
           <Button variant="outline" size="icon" className="size-11 bg-card text-primary" aria-label="Previous dua" onClick={() => selectDua(index - 1)}><ChevronLeft aria-hidden="true" className="size-5" /></Button>
           <div className="flex items-center gap-1">
-            {DUAS.map((item, i) => <button key={item.reference} type="button" aria-label={item.title} aria-pressed={i === index} onClick={() => selectDua(i)} className="flex size-11 cursor-pointer items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-ring"><span aria-hidden="true" className={cn("h-2 rounded-full transition-all motion-reduce:transition-none", i === index ? "w-6 bg-primary" : "w-2 bg-muted-foreground/40")} /></button>)}
+            {DUAS.map((item, i) => <button key={item.reference} type="button" aria-label={item.title} aria-pressed={i === index} onClick={() => selectDua(i)} className="flex size-11 cursor-pointer items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-ring"><span aria-hidden="true" className={cn("h-1.5 rounded-full transition-all motion-reduce:transition-none", i === index ? "w-6 bg-primary" : "w-1.5 bg-muted-foreground/40")} /></button>)}
           </div>
           <Button variant="outline" size="icon" className="size-11 bg-card text-primary" aria-label="Next dua" onClick={() => selectDua(index + 1)}><ChevronRight aria-hidden="true" className="size-5" /></Button>
         </div>
@@ -91,12 +91,12 @@ export function ReadingPreview() {
             </button>
         </div>
         <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
-          <Button variant="ghost" className="min-h-12 rounded-lg px-3 text-base text-muted-foreground" onClick={copyDua}><Copy aria-hidden="true" /> Copy dua</Button>
+          <Button variant="ghost" className="min-h-12 rounded-full px-3 text-base text-muted-foreground" onClick={copyDua}><Copy aria-hidden="true" /> Copy dua</Button>
           {mode === "memorize" && <Button variant="ghost" className="min-h-12 rounded-full text-base" onClick={() => setRevealed(false)} disabled={!revealed}><RotateCcw aria-hidden="true" /> Try again</Button>}
           <span role="status" className="text-sm text-muted-foreground">{copyStatus}</span>
         </div>
       </section>
-      <p className="mt-5 text-center text-sm text-muted-foreground">This preview keeps saves separate from your vault.</p>
+      <p className="mt-5 text-center text-sm text-muted-foreground">Saving here only affects this preview.</p>
     </div>
   );
 }

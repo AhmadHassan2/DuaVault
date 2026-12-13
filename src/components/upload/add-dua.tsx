@@ -126,14 +126,20 @@ export function AddDua() {
             if (file) void choose(file);
           }} />
           <fieldset disabled={loading} className="min-w-0">
-            <div className="grid grid-cols-[repeat(auto-fit,minmax(min(8.5rem,100%),1fr))] gap-3">
+            <div className="grid gap-3">
               <button type="button" className="capture-tile" onClick={() => input.current?.click()}>
                 <Images aria-hidden="true" />
-                {loading ? "Opening image…" : "Choose screenshot"}
+                <span className="flex-1">{loading ? "Opening image…" : "Choose screenshot"}
+                  <span aria-hidden="true" className="mt-0.5 block text-sm font-normal text-muted-foreground">Transcribe from an image on this device</span>
+                </span>
+                <ArrowUpRight aria-hidden="true" />
               </button>
               <button type="button" className="capture-tile" aria-expanded={pasting} onClick={() => setPasting(!pasting)}>
                 <Type aria-hidden="true" />
-                Paste text
+                <span className="flex-1">Paste text
+                  <span aria-hidden="true" className="mt-0.5 block text-sm font-normal text-muted-foreground">Enter Arabic, English or both</span>
+                </span>
+                <Plus aria-hidden="true" className={pasting ? "rotate-45" : ""} />
               </button>
             </div>
             {error && <p role="alert" className="mt-4 text-destructive">{error}</p>}

@@ -46,14 +46,14 @@ function Navigation({ pathname }: { pathname: string }) {
           </Link>
         ))}
       </div>
-      <div className="mx-auto hidden max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center px-8 lg:grid xl:px-14">
+      <div className="mx-auto hidden h-20 max-w-[1440px] items-center justify-between gap-5 px-6 lg:flex xl:h-24 xl:px-14">
         <Link href="/" aria-label="DuaVault start page" className="inline-flex justify-self-start rounded-lg">
           <Wordmark />
         </Link>
-        <div className="flex items-center gap-5 xl:gap-8">
-          {[vault, library, collections, journal, practice].map(({ href, label }) => (
+        <div className="flex items-center gap-1 xl:gap-2">
+          {[vault, library, collections, journal, practice].map(({ href, label, icon: Icon }) => (
             <Link key={href} href={href} aria-current={current(href)} className="desktop-nav-link">
-              {label}
+              <Icon className="hidden size-[18px] xl:block" aria-hidden="true" />{label}
             </Link>
           ))}
         </div>
@@ -66,7 +66,7 @@ function Navigation({ pathname }: { pathname: string }) {
             </Button>
           ))}
           <ThemeToggle />
-          <Button asChild className="ml-4 gap-2 px-5 text-[15px] font-semibold">
+          <Button asChild className="ml-3 gap-2 px-5">
             <Link href={add.href} aria-current={current(add.href)}><add.icon />{add.label}</Link>
           </Button>
         </div>

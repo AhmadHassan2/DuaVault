@@ -8,8 +8,8 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-ui);
-  --font-heading: var(--font-ui);
-  --font-display: var(--font-ui);
+  --font-heading: var(--font-editorial), Georgia, serif;
+  --font-display: var(--font-editorial), Georgia, serif;
   --font-arabic: var(--font-arabic-quran);
   --font-arabic-ui: var(--font-arabic-naskh);
   --color-sidebar-ring: var(--sidebar-ring);
@@ -57,104 +57,69 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* Orange, slate and blue-gray */
+/* Paper, ink and fired clay. Keep text and its surface paired in both themes. */
 :root {
-  --background: #f4f2ee;
-  --paper: #faf9f6;
-  --foreground: #202432;
-  --card: #ffffff;
+  --background: #fbf7ef;
+  --paper: #fffaf1;
+  --foreground: #202d29;
+  --card: #fffdf8;
   --card-foreground: var(--foreground);
-  --popover: #faf9f6;
+  --popover: #fffdf8;
   --popover-foreground: var(--foreground);
-  --primary: #ae4200;
-  --primary-foreground: #fffaf5;
-  --ink: #202432;
-  --secondary: #dfe5e8;
-  --secondary-foreground: #303849;
-  --blue-gray: #576771;
-  --muted: #e9e8e5;
-  --muted-foreground: #545e6b;
-  --accent: #ffe3cd;
-  --accent-foreground: #762c00;
-  --gold: var(--primary);
-  --gold-soft: #ffeddf;
-  --success: #376351;
+  --primary: #b9430e;
+  --primary-foreground: #fffdf9;
+  --ink: #153a32;
+  --secondary: #e5ede6;
+  --secondary-foreground: #21483d;
+  --muted: #f0eae0;
+  --muted-foreground: #625f56;
+  --accent: #f9e6d6;
+  --accent-foreground: #89340b;
+  --gold: #a24912;
+  --gold-soft: var(--accent);
+  --success: #28634c;
   --warning: #89531c;
   --destructive: #ac2639;
-  --border: #d5d7d9;
-  --input: #838c97;
+  --border: #e1d9cb;
+  --input: #b9b2a6;
   --ring: var(--primary);
   --chart-1: var(--primary);
-  --chart-2: var(--blue-gray);
+  --chart-2: var(--ink);
   --chart-3: var(--accent-foreground);
   --chart-4: var(--muted-foreground);
   --chart-5: var(--success);
-  --radius: 0.625rem;
-  --sidebar: #faf9f6;
+  --radius: 0.75rem;
+  --sidebar: var(--card);
   --sidebar-foreground: var(--foreground);
   --sidebar-primary: var(--primary);
   --sidebar-primary-foreground: var(--primary-foreground);
   --sidebar-accent: var(--secondary);
-  --sidebar-accent-foreground: var(--primary);
+  --sidebar-accent-foreground: var(--secondary-foreground);
   --sidebar-border: var(--border);
   --sidebar-ring: var(--ring);
 }
-
 .dark {
   color-scheme: dark;
-  --background: #202432;
-  --paper: #262b3b;
-  --foreground: #f1f2f1;
-  --card: #2e3445;
-  --popover: #2b3141;
-  --primary: #ff8a32;
-  --primary-foreground: #191d2b;
-  --ink: #fff5e7;
-  --secondary: #434e60;
-  --secondary-foreground: #f4f6f6;
-  --blue-gray: #8c9b9f;
-  --muted: #32394b;
-  --muted-foreground: #b1bdc5;
-  --accent: #54331f;
-  --accent-foreground: #ffbc86;
-  --gold-soft: #422d23;
+  --background: #0e1c1b;
+  --paper: #142523;
+  --foreground: #f9f2e5;
+  --card: #162825;
+  --popover: #1b2d2a;
+  --primary: #ffa464;
+  --primary-foreground: #261609;
+  --ink: #fff1d9;
+  --secondary: #25403b;
+  --secondary-foreground: #d7ece2;
+  --muted: #233532;
+  --muted-foreground: #b2c1b9;
+  --accent: #392e22;
+  --accent-foreground: #ffbf86;
+  --gold: #efac69;
   --success: #aed5c3;
   --warning: #efc287;
   --destructive: #ffa29c;
-  --border: #3f4859;
-  --input: #7e8b9d;
-  --sidebar: #262b3a;
-}
-
-/* On wide screens the header, reading area and artwork share one canvas. */
-@media (min-width: 64rem) {
-  :root {
-    --background: #fbf9f5;
-    --foreground: #292622;
-    --ink: #302821;
-    --muted-foreground: #69635c;
-    --primary: #ae450c;
-    --secondary: #f1ece4;
-    --secondary-foreground: #352f29;
-    --muted: #f3efe8;
-    --border: #e5ded4;
-    --input: #a99e8f;
-    --action: #ff903f;
-  }
-  :root.dark {
-    --background: #191c25;
-    --foreground: #f6f3ef;
-    --ink: #fff5e7;
-    --muted-foreground: #b1b4bf;
-    --primary: #ff954d;
-    --card: #232733;
-    --secondary: #323745;
-    --secondary-foreground: #f6f3ef;
-    --muted: #292e3a;
-    --border: #343946;
-    --input: #858999;
-    --action: #ff903f;
-  }
+  --border: #304541;
+  --input: #657b75;
 }
 
 @layer base {
@@ -174,32 +139,30 @@
   h1,
   h2,
   h3 {
-    @apply font-display tracking-tight;
+    @apply font-display font-medium tracking-[-0.035em] text-balance;
     font-optical-sizing: auto;
   }
+  :is(a,button,summary,input,select,textarea):focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+  :is(a,button) { transition: color .18s, background-color .18s, border-color .18s; }
+  svg.lucide { stroke-width: 1.65; }
+  :is(h1,h2,h3)[dir=auto]:dir(rtl), [lang=ar] { letter-spacing: normal; }
   ::selection {
     background: color-mix(in oklch, var(--gold) 35%, transparent);
   }
 }
 
 @layer components {
-  .app-shell :is(a, button, summary):focus-visible {
-    @apply outline-2 outline-offset-2 outline-primary;
-  }
-  .app-shell h1 { @apply text-3xl leading-tight font-bold; }
-  .app-shell h2 { @apply font-bold; }
+  .app-shell h1 { @apply text-4xl leading-tight sm:text-5xl; }
   .app-shell :is(input, textarea, select) { min-width: 0; }
-  .app-shell .paper-card { @apply rounded-xl border-border bg-card; }
   .vault-nav {
-    @apply fixed inset-x-0 bottom-0 z-40 border-t bg-sidebar lg:static lg:border-t-0 lg:border-b lg:bg-background;
+    @apply fixed inset-x-0 bottom-0 z-40 border-t bg-sidebar lg:static lg:border-t-0 lg:bg-transparent;
     padding-bottom: env(safe-area-inset-bottom);
   }
   .desktop-nav-link {
-    @apply relative flex h-20 items-center px-1 text-[15px] font-medium text-muted-foreground hover:text-foreground aria-[current]:font-semibold aria-[current]:text-foreground;
-  }
-  .desktop-nav-link[aria-current]::after {
-    content: "";
-    @apply absolute inset-x-0 bottom-0 h-0.5 bg-primary;
+    @apply flex min-h-11 items-center gap-2 rounded-full px-3 text-[15px] font-medium text-muted-foreground hover:bg-muted hover:text-foreground aria-[current]:bg-accent aria-[current]:text-accent-foreground xl:px-4;
   }
   .vault-nav .nav-link, .nav-add {
     @apply flex min-h-16 flex-col items-center justify-center gap-1 text-xs font-medium text-muted-foreground transition-colors hover:text-primary;
@@ -207,33 +170,39 @@
   .vault-nav .nav-link[aria-current], .nav-add { @apply text-primary; }
   .nav-link svg { @apply size-[22px] stroke-[1.6]; }
   .add-icon {
-    @apply grid size-12 place-items-center rounded-xl bg-primary text-primary-foreground transition-colors;
+    @apply grid size-12 place-items-center rounded-full bg-primary text-primary-foreground transition-colors;
   }
   .add-icon svg { @apply size-6 stroke-[1.8]; }
   .nav-add:active .add-icon { filter: brightness(.86); }
-  .vault-header h1 { @apply text-secondary-foreground; }
+
   .vault-header [data-slot="button"], .reader-tools [data-size="icon"] {
-    @apply rounded-xl bg-card text-secondary-foreground hover:bg-secondary;
+    @apply rounded-full border-border bg-card text-foreground hover:bg-secondary;
   }
   .reader-tools [aria-pressed="true"] { @apply bg-primary text-primary-foreground; }
 
   .app-shell:has(.review-page) .vault-nav { @apply max-lg:hidden; }
+  /* On small screens, place navigation after the full reading and its reminder. */
+  @media (width < 64rem) {
+    .app-shell:has(.full-reading) {
+      display: flex;
+      flex-direction: column;
+    }
+    .app-shell:has(.full-reading) main { flex: 1; padding-bottom: 1rem; }
+    .app-shell:has(.full-reading) .vault-nav { position: static; order: 1; }
+  }
   .capture-tile {
-    @apply flex min-h-32 flex-col items-center justify-center gap-3 rounded-xl bg-secondary px-2 py-4 text-center text-base font-semibold text-secondary-foreground transition-colors hover:brightness-110 aria-expanded:bg-primary aria-expanded:text-primary-foreground;
+    @apply flex w-full min-h-16 items-center gap-4 rounded-2xl border bg-card px-4 py-4 text-left text-base font-medium transition-colors hover:border-primary aria-expanded:border-primary aria-expanded:bg-accent;
   }
   .capture-tile:active { filter: brightness(.9); }
-  .capture-tile svg { @apply size-8 stroke-[1.6]; }
+  .capture-tile > svg { @apply size-6 text-primary; }
   .reader-tools svg { @apply stroke-[1.6]; }
   .vault-page {
     @apply mx-auto w-full max-w-2xl pb-6 [overflow-wrap:anywhere];
   }
-  .horse-film {
-    /* The rider sits left of center in both the video and the poster. */
-    mask-image:
-      radial-gradient(ellipse 63% 65% at 44% 51%, #000 48%, #000a 70%, transparent 100%),
-      linear-gradient(to right, transparent, #000 19% 74%, transparent),
-      linear-gradient(to bottom, transparent, #000 21% 78%, transparent);
-    mask-composite: intersect;
+  /* The film and its two hairlines share a single fading lower edge. */
+  .horse-film { clip-path: url(#horse-arch); }
+  .horse-film, .horse-frame svg:first-child {
+    mask-image: linear-gradient(#000 68%, #000b 85%, transparent 99%);
   }
   .vault-courtyard {
     --roofline: url("/courtyard-outline.svg");
@@ -256,7 +225,7 @@
     inset-block: -14px;
   }
   .vault-page :is(input, textarea, select) {
-    @apply bg-card border-foreground/25;
+    @apply bg-card border-input focus-visible:border-primary;
   }
   .vault-page label.font-medium:not(.flex) {
     display: block;
@@ -279,9 +248,9 @@
     unicode-bidi: isolate;
     line-height: 1.9;
   }
-  /* Flat surface: hairline border, no shadow. */
+
   .paper-card {
-    @apply rounded-lg border bg-card text-card-foreground;
+    @apply rounded-2xl border bg-card text-card-foreground;
   }
   .safe-bottom {
     padding-bottom: env(safe-area-inset-bottom);
@@ -295,33 +264,12 @@
   line-height: 2.15;
 }
 
-.dark :is(.review-page, .capture-sheet, [data-slot="sheet-content"]) :is(input, textarea, select) {
-  background-color: var(--secondary);
-  border-color: transparent;
-  color: var(--secondary-foreground);
-}
-.dark :is(.review-page, .capture-sheet, [data-slot="sheet-content"]) :is(input, textarea, select):focus-visible {
-  border-color: var(--primary);
-}
-.dark :is(.review-page, .capture-sheet, [data-slot="sheet-content"]) ::placeholder { color: #d5dde3; }
-
 [data-slot="button"][data-variant="page"] {
-  position: relative;
-  white-space: normal;
-  text-align: left;
-  justify-content: space-between;
-  min-height: 54px;
-  height: auto;
-  padding: 12px 20px;
-  width: 100%;
-  border-radius: var(--radius);
+  min-height: 52px;
+  padding-inline: 24px;
   font-size: 1rem;
-  font-weight: 700;
-  transition: filter 100ms;
 }
-[data-slot="button"][data-variant="page"] svg { width: 20px; height: 20px; }
-[data-slot="button"][data-variant="page"]:focus-visible { box-shadow: inset 0 0 0 3px var(--primary-foreground); }
-[data-slot="button"][data-variant="page"]:active { filter: brightness(.85); }
+[data-slot="button"][data-variant="page"] svg { width: 18px; height: 18px; }
 [data-slot="sheet-content"][data-side="bottom"] {
   max-height: 90dvh;
   overflow-y: auto;
@@ -331,32 +279,17 @@
   padding: 24px 20px max(24px, env(safe-area-inset-bottom));
   animation-duration: 240ms;
 }
-[data-slot="sheet-content"] [data-slot="sheet-title"] { font: 700 1.625rem/1.2 var(--font-ui); }
+[data-slot="sheet-content"] [data-slot="sheet-title"] { font: 500 2rem/1.15 var(--font-editorial); letter-spacing: -0.035em; }
 [data-slot="sheet-content"].item-options { gap: 8px; }
 [data-slot="switch"][data-size="default"] { height: 24px; width: 42px; }
 [data-slot="switch"][data-size="default"] [data-slot="switch-thumb"] { width: 20px; height: 20px; }
 [data-slot="switch"]::after { inset-block: -11px; }
-[data-slot="sheet-overlay"], [data-slot="dialog-overlay"] { background-color: rgb(9 12 21 / .6); }
+[data-slot="sheet-overlay"], [data-slot="dialog-overlay"] { background-color: rgb(5 16 14 / .55); }
 .capture-sheet .add-icon svg { animation: add-open 240ms ease-out; }
 @keyframes add-open { from { rotate: 0deg; } to { rotate: 45deg; } }
 .app-shell:has(.review-page) main { padding-bottom: 0; }
 .review-page.vault-page { padding-bottom: 0; }
 @media (min-width: 64rem) {
-  :is(.app-shell, [data-slot="sheet-content"]) [data-slot="button"]:is([data-variant="page"], [data-variant="default"]),
-  .capture-tile[aria-expanded="true"] {
-    background-color: var(--action);
-    color: #271b12;
-  }
-  .app-shell [data-slot="button"]:is([data-variant="page"], [data-variant="default"]):hover {
-    filter: brightness(1.05);
-  }
-  /* Fit the first action and the courtyard together on shorter laptop screens. */
-  .vault-intro {
-    width: min(48rem, max(30rem, 94dvh));
-    min-height: calc(100dvh - 13rem);
-    display: grid;
-    align-content: center;
-  }
   [data-slot="sheet-content"][data-side="bottom"] {
     inset-block: 0;
     height: fit-content;
@@ -374,3 +307,80 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* The artwork stays below the reading area and never receives clicks. */
+.landscape {
+  position: relative;
+  height: clamp(17rem, 35vw, 56svh);
+  overflow: hidden;
+  pointer-events: none;
+  mask-image: linear-gradient(transparent, black 34%);
+}
+.landscape img {
+  object-fit: cover;
+  object-position: center bottom;
+}
+@media (max-width: 48rem) {
+  .landscape img { object-position: 91% bottom; }
+}
+.bookplate { width: clamp(5rem, 13svh, 7.5rem); }
+.app-shell:has(.first-save) main {
+  padding: 0;
+  max-width: none;
+}
+.first-save {
+  isolation: isolate;
+  position: relative;
+  min-height: calc(100svh - 5rem);
+  display: flex;
+  flex-direction: column;
+}
+.first-save .landscape {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: -1;
+}
+.first-save section {
+  margin-block: auto;
+  padding: clamp(2rem, 5svh, 5rem) 1rem clamp(14rem, 30svh, 28rem);
+}
+@media (min-width: 80rem) {
+  .first-save { min-height: calc(100svh - 6rem); }
+}
+@media (max-width: 63.999rem) {
+  .first-save {
+    min-height: calc(100svh - 65px - env(safe-area-inset-bottom));
+    margin-bottom: calc(65px + env(safe-area-inset-bottom));
+  }
+  .first-save section { padding-block: 1.5rem 2rem; }
+  .first-save .landscape { position: relative; height: clamp(10rem, 31svh, 22rem); }
+}
+@media (max-width: 40rem) and (max-height: 47rem) {
+  .first-save section { padding-block: 1rem .5rem; }
+  .first-save .landscape { height: 24svh; }
+  .first-save .bookplate { width: 4rem; }
+  .empty-state { padding-block: 1.25rem; }
+}
+
+/* Keep landscape artwork clear of actions on empty pages. */
+.app-shell:has(.empty-landscape) {
+  --scene-height: clamp(9rem, 27svh, 21rem);
+  position: relative;
+  padding-bottom: var(--scene-height);
+}
+.landscape.empty-landscape {
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--scene-height);
+}
+@media (width < 64rem) {
+  .landscape.empty-landscape { bottom: calc(65px + env(safe-area-inset-bottom)); }
+}
+.landscape.preview-scene {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  z-index: -1;
+  mask-image: none;
+}
+.landscape.landing-landscape { height: clamp(10rem, 24vw, 26rem); }
