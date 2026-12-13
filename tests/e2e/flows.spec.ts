@@ -119,7 +119,7 @@ test.describe("core flows (on-device mode)", () => {
     await page.addLocatorHandler(page.getByRole("button", { name: "Collapse issues badge" }), async (badge) => {
       await badge.click();
     });
-    await page.getByRole("main").getByRole("link", { name: "Library" }).click();
+    await page.getByRole("link", { name: "Library", exact: true }).click();
     await expect(page).toHaveURL(/\/library/);
     await nav.getByRole("link", { name: "Add dua" }).click();
     await expect(page.getByRole("heading", { name: "Add dua" })).toBeVisible();
@@ -128,7 +128,7 @@ test.describe("core flows (on-device mode)", () => {
     await nav.getByRole("link", { name: "Practice" }).click();
     await expect(page.getByRole("heading", { name: "Practice", exact: true })).toBeVisible();
     await nav.getByRole("link", { name: "Vault", exact: true }).click();
-    await page.getByRole("main").getByRole("link", { name: "Settings" }).click();
+    await page.getByRole("link", { name: "Settings", exact: true }).click();
     await expect(page.getByRole("heading", { name: /Settings/ })).toBeVisible();
   });
 });

@@ -126,6 +126,37 @@
   --sidebar: #262b3a;
 }
 
+/* On wide screens the header, reading area and artwork share one canvas. */
+@media (min-width: 64rem) {
+  :root {
+    --background: #fbf9f5;
+    --foreground: #292622;
+    --ink: #302821;
+    --muted-foreground: #69635c;
+    --primary: #ae450c;
+    --secondary: #f1ece4;
+    --secondary-foreground: #352f29;
+    --muted: #f3efe8;
+    --border: #e5ded4;
+    --input: #a99e8f;
+    --action: #ff903f;
+  }
+  :root.dark {
+    --background: #191c25;
+    --foreground: #f6f3ef;
+    --ink: #fff5e7;
+    --muted-foreground: #b1b4bf;
+    --primary: #ff954d;
+    --card: #232733;
+    --secondary: #323745;
+    --secondary-foreground: #f6f3ef;
+    --muted: #292e3a;
+    --border: #343946;
+    --input: #858999;
+    --action: #ff903f;
+  }
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -160,18 +191,25 @@
   .app-shell :is(input, textarea, select) { min-width: 0; }
   .app-shell .paper-card { @apply rounded-xl border-border bg-card; }
   .vault-nav {
-    @apply fixed inset-x-0 bottom-0 z-40 border-t bg-sidebar lg:sticky lg:top-0 lg:h-dvh lg:w-52 lg:shrink-0 lg:border-t-0 lg:border-r lg:px-4 lg:py-10 xl:w-56;
+    @apply fixed inset-x-0 bottom-0 z-40 border-t bg-sidebar lg:static lg:border-t-0 lg:border-b lg:bg-background;
     padding-bottom: env(safe-area-inset-bottom);
   }
+  .desktop-nav-link {
+    @apply relative flex h-20 items-center px-1 text-[15px] font-medium text-muted-foreground hover:text-foreground aria-[current]:font-semibold aria-[current]:text-foreground;
+  }
+  .desktop-nav-link[aria-current]::after {
+    content: "";
+    @apply absolute inset-x-0 bottom-0 h-0.5 bg-primary;
+  }
   .vault-nav .nav-link, .nav-add {
-    @apply flex min-h-16 flex-col items-center justify-center gap-1 text-xs font-medium text-muted-foreground transition-colors hover:text-primary lg:min-h-12 lg:flex-row lg:justify-start lg:gap-3 lg:px-3 lg:text-base;
+    @apply flex min-h-16 flex-col items-center justify-center gap-1 text-xs font-medium text-muted-foreground transition-colors hover:text-primary;
   }
   .vault-nav .nav-link[aria-current], .nav-add { @apply text-primary; }
   .nav-link svg { @apply size-[22px] stroke-[1.6]; }
   .add-icon {
-    @apply grid size-12 place-items-center rounded-xl bg-primary text-primary-foreground transition-colors lg:size-[22px] lg:rounded-md;
+    @apply grid size-12 place-items-center rounded-xl bg-primary text-primary-foreground transition-colors;
   }
-  .add-icon svg { @apply size-6 stroke-[1.8] lg:size-4; }
+  .add-icon svg { @apply size-6 stroke-[1.8]; }
   .nav-add:active .add-icon { filter: brightness(.86); }
   .vault-header h1 { @apply text-secondary-foreground; }
   .vault-header [data-slot="button"], .reader-tools [data-size="icon"] {
@@ -199,11 +237,8 @@
   }
   .vault-courtyard {
     --roofline: url("/courtyard-outline.svg");
-    mask-image: var(--roofline);
     mask-size: 100% 100%;
     mask-repeat: no-repeat;
-  }
-  .dark .vault-courtyard {
     /* Feather only the sides and reflection, keeping the arch crisp. */
     mask-image:
       var(--roofline),
@@ -306,6 +341,31 @@
 @keyframes add-open { from { rotate: 0deg; } to { rotate: 45deg; } }
 .app-shell:has(.review-page) main { padding-bottom: 0; }
 .review-page.vault-page { padding-bottom: 0; }
+@media (min-width: 64rem) {
+  :is(.app-shell, [data-slot="sheet-content"]) [data-slot="button"]:is([data-variant="page"], [data-variant="default"]),
+  .capture-tile[aria-expanded="true"] {
+    background-color: var(--action);
+    color: #271b12;
+  }
+  .app-shell [data-slot="button"]:is([data-variant="page"], [data-variant="default"]):hover {
+    filter: brightness(1.05);
+  }
+  /* Fit the first action and the courtyard together on shorter laptop screens. */
+  .vault-intro {
+    width: min(48rem, max(30rem, 94dvh));
+    min-height: calc(100dvh - 13rem);
+    display: grid;
+    align-content: center;
+  }
+  [data-slot="sheet-content"][data-side="bottom"] {
+    inset-block: 0;
+    height: fit-content;
+    margin-block: auto;
+    padding: 28px;
+    border-radius: 20px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

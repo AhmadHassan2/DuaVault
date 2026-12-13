@@ -2,9 +2,10 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
-import { ArrowUpRight, Bell, ChevronRight, Ellipsis, Folder, Library, NotebookPen, Plus, RefreshCw, Search, Settings } from "lucide-react";
+import { ArrowUpRight, Bell, ChevronRight, ClipboardPaste, Ellipsis, Folder, ImagePlus, Library, NotebookPen, Plus, RefreshCw, Search, Settings } from "lucide-react";
 import type { SavedItem } from "@/core/types";
 import { dateKey, pickDailyItem } from "@/core/schedule/daily";
 import { nextReminder } from "@/core/schedule/reminders";
@@ -16,6 +17,8 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Favorite, ReadingSettings, ReadingText, TurningPage } from "@/components/items/reader";
 import { CollectionPicker } from "@/components/items/collection-picker";
+import { setPendingUploads } from "@/lib/pending-uploads";
+import { ACCEPTED_IMAGES } from "@/components/upload/quick-upload";
 import { cn } from "@/lib/utils";
 
 const categories = getTypeDefinition("dua").subcategories;
@@ -87,7 +90,7 @@ function DuaIndex({ duas }: { duas: SavedItem[] }) {
     <section className="min-w-0 pt-4 lg:pt-0">
       <div className="flex items-center justify-between gap-3">
         <h2 className="text-[1.625rem]">My duas</h2>
-        <div className="flex gap-1 text-muted-foreground">
+        <div className="flex gap-1 text-muted-foreground lg:hidden">
           <Button variant="ghost" size="icon" asChild><Link aria-label="Collections" href="/collections"><Folder className="size-5" /></Link></Button>
           <Button variant="ghost" size="icon" asChild><Link aria-label="Journal" href="/journal"><NotebookPen className="size-5" /></Link></Button>
           <Button variant="ghost" size="icon" asChild><Link aria-label="Library" href="/library"><Library className="size-5" /></Link></Button>
@@ -135,6 +138,42 @@ function DuaIndex({ duas }: { duas: SavedItem[] }) {
   );
 }
 
+function EmptyVault() {
+  const router = useRouter();
+  const input = useRef<HTMLInputElement>(null);
+  return (
+    <section className="mx-auto max-w-sm pt-8 text-center lg:max-w-xl lg:pt-6">
+      <h2 className="text-[1.75rem] leading-tight lg:text-[2.5rem] lg:tracking-[-0.04em]">
+        <span className="lg:hidden">Your vault is empty</span>
+        <span className="hidden lg:inline">Save your first dua</span>
+      </h2>
+      <p className="mx-auto mt-2 max-w-[17rem] leading-relaxed text-muted-foreground lg:max-w-none lg:text-lg">
+        <span className="lg:hidden">Save a screenshot or paste a dua you’d like to read again.</span>
+        <span className="hidden lg:inline">Keep the duas you find in one place, ready to read again.</span>
+      </p>
+      <Button asChild variant="page" className="mt-7 lg:hidden"><Link href="/add">Add dua <Plus /></Link></Button>
+      <div className="mt-7 hidden justify-center gap-3 lg:flex">
+        <input hidden type="file" ref={input} accept={ACCEPTED_IMAGES} onChange={(event) => {
+          const file = event.target.files?.[0];
+          if (!file) return;
+          event.target.value = "";
+          setPendingUploads([file]);
+          router.push("/add?from=vault");
+        }} />
+        <Button size="lg" className="gap-3 px-6 text-base font-semibold" onClick={() => input.current?.click()}>
+          <ImagePlus className="size-5" /> Choose screenshot
+        </Button>
+        <Button asChild variant="outline" size="lg" className="gap-3 px-6 text-base dark:border-border dark:bg-card">
+          <Link href="/add?paste=1"><ClipboardPaste className="size-5" /> Paste text</Link>
+        </Button>
+      </div>
+      <Button variant="link" className="mt-2 lg:mt-3 lg:text-[15px]" asChild>
+        <Link href="/add?sample=1">Try a sample screenshot <ArrowUpRight /></Link>
+      </Button>
+    </section>
+  );
+}
+
 export function VaultView() {
   const { data, loading, error, reload } = useItems();
   const [now, setNow] = useState(() => new Date());
@@ -153,62 +192,58 @@ export function VaultView() {
   const next = nextReminder(duas, now);
   return (
     <div className="vault-page lg:max-w-none">
-      <header className="vault-header mb-4 flex items-center justify-between gap-2 lg:justify-end">
+      <header className="vault-header mb-4 flex items-center justify-between gap-2 lg:hidden">
         <Button variant="ghost" size="icon" asChild>
           <Link href="/find" aria-label="Search"><Search className="size-[21px]" /></Link>
         </Button>
-        <div className="text-center lg:order-first lg:mr-auto">
-          <h1 className="text-[1.875rem] font-extrabold tracking-[-0.045em] lg:sr-only" aria-label="My Vault">DuaVault</h1>
-          <p className="mt-1 text-sm text-muted-foreground lg:mt-0 lg:text-base">{date.format(now)}</p>
+        <div className="text-center">
+          <h1 className="text-[1.875rem] font-extrabold tracking-[-0.045em]" aria-label="My Vault">DuaVault</h1>
+          <p className="mt-1 text-sm text-muted-foreground">{date.format(now)}</p>
         </div>
         <Button variant="ghost" size="icon" asChild>
           <Link href="/profile" aria-label="Settings"><Settings className="size-[21px]" /></Link>
         </Button>
       </header>
-      <div className={cn("mx-auto", duas.length ? "lg:grid lg:grid-cols-[1.2fr_1fr] lg:gap-10 xl:gap-16" : "max-w-xl")}>
+      <h1 className="sr-only max-lg:hidden">My Vault</h1>
+      <div className={cn("mx-auto", duas.length ? "lg:grid lg:grid-cols-[1.15fr_1fr] lg:gap-10 xl:gap-14" : "vault-intro max-lg:max-w-xl")}>
         <div className="min-w-0">
-          <Image
-            src="/moonlit-courtyard.png"
-            alt=""
-            width={1983}
-            height={793}
-            sizes="(max-width: 640px) calc(100vw - 40px), 640px"
-            loading="eager"
-            className="vault-courtyard h-auto w-full rounded-xl"
-          />
+          {(["moonlit", "dawn"] as const).map((scene) => (
+            <Image
+              key={scene}
+              src={`/${scene}-courtyard.png`}
+              alt=""
+              width={1983}
+              height={793}
+              sizes={duas.length ? "(max-width: 640px) calc(100vw - 40px), 576px" : "(max-width: 640px) calc(100vw - 40px), (max-width: 1023px) 576px, 768px"}
+              className={cn("vault-courtyard h-auto w-full", scene === "moonlit" ? "hidden dark:block" : "dark:hidden")}
+            />
+          ))}
           {error ? (
             <div role="alert" className="my-8">Couldn’t open your vault. <Button variant="link" onClick={reload}>Try again</Button></div>
           ) : loading ? (
             <div role="status" aria-label="Opening your vault" className="mt-6 h-32 animate-pulse rounded-lg bg-muted" />
           ) : !duas.length ? (
-            <section className="mx-auto max-w-sm pt-8 text-center">
-              <h2 className="text-[1.75rem] leading-tight">Your vault is empty</h2>
-              <p className="mx-auto mt-2 max-w-[17rem] leading-relaxed text-muted-foreground">
-                Save a screenshot or paste a dua you’d like to read again.
-              </p>
-              <Button asChild variant="page" className="mt-7"><Link href="/add">Add dua <Plus /></Link></Button>
-              <Button variant="link" className="mt-2" asChild>
-                <Link href="/add?sample=1">Try a sample screenshot <ArrowUpRight /></Link>
-              </Button>
-            </section>
+            <EmptyVault />
           ) : (
-            <>
-              <FeaturedDua key={dateKey(now)} items={duas} now={now} />
-              {next && (
-                <Link href={`/items/${next.item.id}`} className="mt-3 flex items-center gap-3 rounded-xl bg-card px-3 py-2.5 hover:bg-muted">
-                  <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-secondary text-gold"><Bell className="size-5" /></span>
-                  <div className="min-w-0 flex-1">
-                    <p className="text-sm text-muted-foreground">Next reminder · {next.at.toDateString() === now.toDateString() ? "Today" : "Tomorrow"} at {time.format(next.at)}</p>
-                    <p dir="auto" className="mt-1 truncate font-medium">{next.item.title}</p>
-                  </div>
-                  <ChevronRight className="size-4 shrink-0" />
-                </Link>
-              )}
-            </>
+            <FeaturedDua key={dateKey(now)} items={duas} now={now} />
           )}
         </div>
-        {duas.length ? <DuaIndex duas={duas} /> : (
-          <div className="mx-auto mt-8 grid max-w-sm grid-cols-3 gap-3 border-t pt-5 text-sm text-muted-foreground">
+        {duas.length ? (
+          <div className="min-w-0 lg:border-l lg:pl-10 xl:pl-14">
+            {next && (
+              <Link href={`/items/${next.item.id}`} className="mt-3 flex items-center gap-3 rounded-xl bg-card px-3 py-2.5 hover:bg-muted lg:mt-0 lg:mb-6 lg:border lg:p-4">
+                <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-secondary text-gold"><Bell className="size-5" /></span>
+                <div className="min-w-0 flex-1">
+                  <p className="text-sm text-muted-foreground">Next reminder · {next.at.toDateString() === now.toDateString() ? "Today" : "Tomorrow"} at {time.format(next.at)}</p>
+                  <p dir="auto" className="mt-1 truncate font-medium">{next.item.title}</p>
+                </div>
+                <ChevronRight className="size-4 shrink-0" />
+              </Link>
+            )}
+            <DuaIndex duas={duas} />
+          </div>
+        ) : (
+          <div className="mx-auto mt-8 grid max-w-sm grid-cols-3 gap-3 border-t pt-5 text-sm text-muted-foreground lg:hidden">
             {[
               { label: "Library", href: "/library", icon: Library },
               { label: "Collections", href: "/collections", icon: Folder },

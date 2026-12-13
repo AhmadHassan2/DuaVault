@@ -1,8 +1,9 @@
 "use client";
 
 import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { ArrowUpRight, Images, Plus, Type } from "lucide-react";
+import { takePendingUploads } from "@/lib/pending-uploads";
 import { hasArabic } from "@/core/text/arabic";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetClose, SheetContent, SheetTitle } from "@/components/ui/sheet";
@@ -39,7 +40,7 @@ export function AddDua() {
   const params = useSearchParams();
   const fromVault = params.has("sample");
   const [draft, setDraft] = useState<Draft | null>(fromVault ? sampleDraft : null);
-  const [pasting, setPasting] = useState(false);
+  const [pasting, setPasting] = useState(params.has("paste"));
   const [text, setText] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -78,6 +79,14 @@ export function AddDua() {
       setLoading(false);
     }
   }
+
+  const openScreenshot = useEffectEvent(choose);
+  const fromScreenshot = params.get("from") === "vault";
+  useEffect(() => {
+    if (!fromScreenshot) return;
+    const [file] = takePendingUploads();
+    if (file) queueMicrotask(() => void openScreenshot(file));
+  }, [fromScreenshot]);
 
   function reviewPaste() {
     if (draft?.paste === text) return review(draft);
