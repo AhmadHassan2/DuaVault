@@ -1,6 +1,6 @@
 # DuaVault
 
-DuaVault opens to a reading from your saved duas. Swipe to another dua, tap the heart to favorite it, or use **Aa** to adjust Arabic size and English visibility. Filter by category or favorites beside the reading on desktop or below it on mobile. Switch the day and night artwork in **Settings → Appearance**.
+DuaVault opens to a reading from your saved duas. Swipe to another dua, tap the heart to favorite it, or use **Aa** to adjust Arabic size and English visibility. Filter by category or favorites beside the reading on desktop or below it on mobile. New visitors start in the warm light theme. Choose **Light**, **Dark** or **System** in **Settings → Appearance**. Your choice stays in this browser.
 
 ## Try the local prototype
 

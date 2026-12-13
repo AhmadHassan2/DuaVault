@@ -5,11 +5,11 @@ test("desktop theme and empty vault shortcuts", async ({ page, isMobile }) => {
   test.skip(isMobile, "Desktop navigation and shortcuts");
   await page.goto("/home");
   const scene = page.locator(".landscape img:visible");
-  await expect(scene).toHaveAttribute("src", /moonlit-valley/);
+  await expect(scene).toHaveAttribute("src", /dawn-valley/);
   await page.getByRole("button", { name: "Toggle color theme" }).click();
-  await expect(scene).toHaveAttribute("src", /dawn-valley/);
+  await expect(scene).toHaveAttribute("src", /moonlit-valley/);
   await page.reload();
-  await expect(scene).toHaveAttribute("src", /dawn-valley/);
+  await expect(scene).toHaveAttribute("src", /moonlit-valley/);
   const chooser = page.waitForEvent("filechooser");
   await page.getByRole("button", { name: "Choose screenshot" }).click();
   await (await chooser).setFiles("public/sample-dua.png");
@@ -39,7 +39,7 @@ test("sample, daily schedule, edit, filter and disable", async ({ page }) => {
   await page.clock.setFixedTime(new Date("2026-10-26T08:30:00"));
   await page.goto("/");
   await page.getByRole("link", { name: "Open vault", exact: true }).click();
-  await expect(page.getByRole("heading", { name: "Save your first dua" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Assalamu alaikum" })).toBeVisible();
   await page.getByRole("link", { name: /Try a sample screenshot/ }).click();
   await expect(page.getByLabel("Arabic text", { exact: true })).toHaveValue(sample.arabicText);
   await expect(page.getByLabel("English text", { exact: true })).toHaveValue(sample.englishText);

@@ -120,8 +120,8 @@ export function CollectionsView() {
         <EmptyState
           landscape
           icon={FolderHeart}
-          title="Group your readings"
-          description="Create a collection for a person, a season or a moment you want to come back to."
+          title="Who’s on your mind?"
+          description="Gather duas for someone you love, a special time of year or a moment you want to remember."
           action={
             <NewCollectionDialog
               trigger={

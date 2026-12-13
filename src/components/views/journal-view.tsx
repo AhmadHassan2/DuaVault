@@ -56,7 +56,7 @@ export function JournalView() {
             <EmptyState
               icon={NotebookPen}
               title="What’s on your mind?"
-              description="Write the duas you make in your own words, or notes on something you read."
+              description="Write a dua in your own words, or a few lines about what’s on your heart."
               action={
                 <Button asChild variant="page">
                   <Link href="/journal/new">Write your first entry <Plus /></Link>

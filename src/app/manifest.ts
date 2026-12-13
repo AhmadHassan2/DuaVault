@@ -4,12 +4,12 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "DuaVault",
     short_name: "DuaVault",
-    description: "Your personal library of duas, verses and reminders — saved, understood, remembered, practiced.",
+    description: "A quiet place to save, read and practice the duas you love.",
     start_url: "/home",
     scope: "/",
     display: "standalone",
-    background_color: "#0e1c1b",
-    theme_color: "#0e1c1b",
+    background_color: "#fff3e2",
+    theme_color: "#fff3e2",
     orientation: "portrait",
     categories: ["lifestyle", "education", "books"],
     icons: [

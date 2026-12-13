@@ -1,5 +1,5 @@
 export const THEME_KEY = "duavault-theme";
-export const DEFAULT_THEME = "dark";
+export const DEFAULT_THEME = "light";
 
 /** Applies the saved theme before first paint to avoid a light/dark flash. */
 export function ThemeScript() {

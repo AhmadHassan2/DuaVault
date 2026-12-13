@@ -146,13 +146,13 @@ function EmptyVault() {
   return (
     <section className="mx-auto w-full max-w-3xl text-center">
       <Bookplate />
-      <h1 className="mt-5 text-[clamp(2.5rem,5.6vw,5.25rem)]! leading-[1.1]! tracking-[-0.055em]">
-        Save your <em className="font-normal text-primary">first dua</em>
+      <h1 className="mt-4 text-[clamp(2.125rem,10.5vw,3.5rem)]! lg:text-[clamp(3.5rem,5.6vw,5.25rem)]! leading-[1.1]! tracking-[-0.055em]">
+        Assalamu <em className="font-normal text-primary">alaikum</em>
       </h1>
       <p className="mx-auto mt-3 max-w-sm text-base leading-relaxed text-balance text-muted-foreground sm:max-w-md sm:text-lg">
-        Keep the duas you find in screenshots and notes close at hand.
+        Welcome to your vault. Start with a dua you’d love to read again.
       </p>
-      <div className="mx-auto mt-7 flex max-w-xs flex-col justify-center gap-3 sm:max-w-none sm:flex-row">
+      <div className="mx-auto mt-6 flex max-w-xs flex-col justify-center gap-3 sm:max-w-none sm:flex-row">
         <input hidden type="file" ref={input} accept={ACCEPTED_IMAGES} onChange={(event) => {
           const file = event.target.files?.[0];
           if (!file) return;
@@ -221,7 +221,10 @@ export function VaultView() {
         <div className="grid gap-8 lg:grid-cols-[1.18fr_1fr] lg:gap-14 xl:gap-20">
           <div className="min-w-0">
             <h1 className="sr-only">My Vault</h1>
-            <p className="mb-3 text-center text-sm text-muted-foreground">{date.format(now)}</p>
+            <div className="mb-4 text-center">
+              <p className="font-display text-2xl italic text-primary">Assalamu alaikum</p>
+              <p className="mt-1 text-sm text-muted-foreground">{date.format(now)}</p>
+            </div>
             {(["moonlit", "dawn"] as const).map((scene) => (
               <Image
                 key={scene}
@@ -230,7 +233,7 @@ export function VaultView() {
                 width={1983}
                 height={793}
                 sizes={"(max-width: 640px) calc(100vw - 40px), 576px"}
-                className={cn("vault-courtyard h-auto w-full", scene === "moonlit" ? "hidden dark:block" : "dark:hidden")}
+                className={cn("vault-courtyard h-auto w-full sepia-[.16]", scene === "moonlit" ? "hidden dark:block" : "dark:hidden")}
               />
             ))}
             <FeaturedDua key={dateKey(now)} items={duas} now={now} />

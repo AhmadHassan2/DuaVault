@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Sprig } from "@/components/shell/landscape";
 import { Pause, Play } from "lucide-react";
 
 export function HorseFilm({ src, poster }: { src: string; poster: string }) {
@@ -65,6 +66,10 @@ export function HorseFilm({ src, poster }: { src: string; poster: string }) {
         onPause={() => setPlaying(false)}
         onError={() => setUnavailable(true)}
       />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-[2%] z-10 text-gold max-sm:translate-x-[4%]">
+        <Sprig className="absolute -left-[4%] bottom-0 w-[17%] -rotate-12" />
+        <Sprig className="absolute -left-[7%] bottom-0 w-[12%] -rotate-45" />
+      </div>
       {!unavailable && (
         <button
           type="button"

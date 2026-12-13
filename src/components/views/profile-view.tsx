@@ -104,9 +104,9 @@ export function ProfileView() {
             )}>
               <input type="radio" name="theme" value={id} className="sr-only" checked={theme === id} onChange={() => setTheme(id)} />
               <span aria-hidden="true" className="relative block h-16 sm:h-24">
-                {id !== "dark" && <Image alt="" src="/dawn-valley.png" sizes="210px" className="object-cover object-right" fill />}
+                {id !== "dark" && <Image alt="" src="/dawn-valley.png" sizes="210px" className="day-scene object-cover object-right" fill />}
                 {id !== "light" && <Image alt="" src="/moonlit-valley.png" sizes="210px" fill
-                  className={cn("object-cover object-right", id === "system" && "[clip-path:inset(0_0_0_50%)]")} />}
+                  className={cn("night-scene object-cover object-right", id === "system" && "[clip-path:inset(0_0_0_50%)]")} />}
               </span>
               <span className="flex min-h-11 flex-wrap items-center justify-center gap-1.5">
                 <Icon className="hidden size-4 min-[400px]:block" /> {label}

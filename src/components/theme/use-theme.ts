@@ -20,7 +20,8 @@ function apply(pref: ThemePreference) {
   const dark = pref === "dark" || (pref === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
   document.documentElement.classList.toggle("dark", dark);
   document.documentElement.style.colorScheme = dark ? "dark" : "light";
-  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#0e1c1b" : "#fbf7ef");
+  const background = getComputedStyle(document.documentElement).getPropertyValue("--background").trim();
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", background);
 }
 
 function subscribe(callback: () => void) {

@@ -57,31 +57,33 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* Paper, ink and fired clay. Keep text and its surface paired in both themes. */
+/* Cream, cocoa and fired clay. Keep text and its surface paired in both themes. */
 :root {
-  --background: #fbf7ef;
-  --paper: #fffaf1;
-  --foreground: #202d29;
-  --card: #fffdf8;
+  --background: #fff3e2;
+  --paper: #fff7e9;
+  --leaf: #737643;
+  --petal: #e26330;
+  --foreground: #40271f;
+  --card: #fffbf3;
   --card-foreground: var(--foreground);
-  --popover: #fffdf8;
+  --popover: #fffbf3;
   --popover-foreground: var(--foreground);
-  --primary: #b9430e;
-  --primary-foreground: #fffdf9;
-  --ink: #153a32;
-  --secondary: #e5ede6;
-  --secondary-foreground: #21483d;
-  --muted: #f0eae0;
-  --muted-foreground: #625f56;
-  --accent: #f9e6d6;
-  --accent-foreground: #89340b;
-  --gold: #a24912;
+  --primary: #b54113;
+  --primary-foreground: #fffcf6;
+  --ink: #47281d;
+  --secondary: #f7e0c7;
+  --secondary-foreground: #763617;
+  --muted: #f6e7d4;
+  --muted-foreground: #705448;
+  --accent: #ffdec2;
+  --accent-foreground: #893009;
+  --gold: #99431b;
   --gold-soft: var(--accent);
   --success: #28634c;
   --warning: #89531c;
   --destructive: #ac2639;
-  --border: #e1d9cb;
-  --input: #b9b2a6;
+  --border: #e8cfb7;
+  --input: #ad8c75;
   --ring: var(--primary);
   --chart-1: var(--primary);
   --chart-2: var(--ink);
@@ -100,26 +102,28 @@
 }
 .dark {
   color-scheme: dark;
-  --background: #0e1c1b;
-  --paper: #142523;
-  --foreground: #f9f2e5;
-  --card: #162825;
-  --popover: #1b2d2a;
-  --primary: #ffa464;
-  --primary-foreground: #261609;
+  --background: #24191a;
+  --paper: #2b1f1f;
+  --leaf: #b7b777;
+  --petal: #ff8955;
+  --foreground: #ffefda;
+  --card: #322323;
+  --popover: #382626;
+  --primary: #ffa66c;
+  --primary-foreground: #351809;
   --ink: #fff1d9;
-  --secondary: #25403b;
-  --secondary-foreground: #d7ece2;
-  --muted: #233532;
-  --muted-foreground: #b2c1b9;
-  --accent: #392e22;
-  --accent-foreground: #ffbf86;
-  --gold: #efac69;
+  --secondary: #49312b;
+  --secondary-foreground: #ffe2c4;
+  --muted: #412e2a;
+  --muted-foreground: #d3b9a8;
+  --accent: #502f21;
+  --accent-foreground: #ffbf8a;
+  --gold: #f8b57a;
   --success: #aed5c3;
   --warning: #efc287;
   --destructive: #ffa29c;
-  --border: #304541;
-  --input: #657b75;
+  --border: #573d34;
+  --input: #957366;
 }
 
 @layer base {
@@ -200,7 +204,7 @@
     @apply mx-auto w-full max-w-2xl pb-6 [overflow-wrap:anywhere];
   }
   /* The film and its two hairlines share a single fading lower edge. */
-  .horse-film { clip-path: url(#horse-arch); }
+  .horse-film { clip-path: url(#horse-arch); filter: sepia(.16) saturate(1.1); }
   .horse-film, .horse-frame svg:first-child {
     mask-image: linear-gradient(#000 68%, #000b 85%, transparent 99%);
   }
@@ -284,7 +288,7 @@
 [data-slot="switch"][data-size="default"] { height: 24px; width: 42px; }
 [data-slot="switch"][data-size="default"] [data-slot="switch-thumb"] { width: 20px; height: 20px; }
 [data-slot="switch"]::after { inset-block: -11px; }
-[data-slot="sheet-overlay"], [data-slot="dialog-overlay"] { background-color: rgb(5 16 14 / .55); }
+[data-slot="sheet-overlay"], [data-slot="dialog-overlay"] { background-color: rgb(36 16 10 / .56); }
 .capture-sheet .add-icon svg { animation: add-open 240ms ease-out; }
 @keyframes add-open { from { rotate: 0deg; } to { rotate: 45deg; } }
 .app-shell:has(.review-page) main { padding-bottom: 0; }
@@ -323,7 +327,12 @@
 @media (max-width: 48rem) {
   .landscape img { object-position: 91% bottom; }
 }
-.bookplate { width: clamp(5rem, 13svh, 7.5rem); }
+.day-scene { filter: sepia(.15) saturate(1.18); }
+.night-scene { filter: sepia(.73) saturate(2.1) hue-rotate(-15deg); }
+.landscape { background: var(--background); }
+.landscape .day-scene { mix-blend-mode: multiply; }
+.landscape .night-scene { mix-blend-mode: lighten; }
+.bookplate { width: clamp(9rem, 24svh, 13rem); }
 .app-shell:has(.first-save) main {
   padding: 0;
   max-width: none;
@@ -342,23 +351,28 @@
 }
 .first-save section {
   margin-block: auto;
-  padding: clamp(2rem, 5svh, 5rem) 1rem clamp(14rem, 30svh, 28rem);
+  padding: clamp(1.5rem, 4svh, 4rem) 1rem clamp(13rem, 29svh, 28rem);
 }
 @media (min-width: 80rem) {
   .first-save { min-height: calc(100svh - 6rem); }
 }
 @media (max-width: 63.999rem) {
+  /* Reserve the shoreline above the mobile navigation. */
   .first-save {
     min-height: calc(100svh - 65px - env(safe-area-inset-bottom));
+    padding-bottom: clamp(8rem, 22svh, 15rem);
     margin-bottom: calc(65px + env(safe-area-inset-bottom));
   }
-  .first-save section { padding-block: 1.5rem 2rem; }
-  .first-save .landscape { position: relative; height: clamp(10rem, 31svh, 22rem); }
+
+  .first-save section { padding-block: 1rem; }
+  .first-save .bookplate { width: clamp(8rem, 18svh, 11rem); }
+  .first-save .landscape { height: clamp(10rem, 31svh, 22rem); }
 }
 @media (max-width: 40rem) and (max-height: 47rem) {
+  .first-save { padding-bottom: 17svh; }
   .first-save section { padding-block: 1rem .5rem; }
   .first-save .landscape { height: 24svh; }
-  .first-save .bookplate { width: 4rem; }
+  .first-save .bookplate { width: 7rem; }
   .empty-state { padding-block: 1.25rem; }
 }
 

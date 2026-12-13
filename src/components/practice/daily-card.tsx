@@ -34,7 +34,7 @@ export function DailyCard({
         landscape
         icon={Sunrise}
         title="Your daily reading"
-        description="Save a dua to read it here each day or practice it with flashcards."
+        description="Start with one dua you love. Read it here each day or practice from memory at your own pace."
         action={
           <Button asChild variant="page">
             <Link href="/add">Add dua <Plus /></Link>

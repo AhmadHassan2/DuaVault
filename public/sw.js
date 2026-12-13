@@ -1,5 +1,5 @@
 /* DuaVault service worker — app-shell caching + Web Share Target handling. */
-const VERSION = "duavault-v6";
+const VERSION = "duavault-v7";
 const SHELL = ["/home", "/library", "/add", "/practice", "/profile", "/manifest.webmanifest", "/icons/icon.svg"];
 
 self.addEventListener("install", (event) => {

@@ -36,14 +36,14 @@ export default function LandingPage() {
               A home for<br /><em className="font-normal text-primary">your duas.</em>
             </h1>
             <p className="mx-auto mt-5 max-w-md text-base leading-relaxed text-balance text-muted-foreground sm:text-lg lg:mx-0 lg:mt-7 lg:text-xl">
-              Save a dua from a screenshot or a few lines of text. Come back to read it in Arabic or English, or practice from memory.
+              Save a dua a friend sent you or one you found along the way. Come back to read it whenever you need a quiet moment.
             </p>
             <div className="mt-7 flex flex-wrap items-center justify-center gap-2 sm:gap-5 lg:mt-9 lg:justify-start">
               <Button asChild size="lg" className="gap-3 px-5 text-base sm:px-7">
-                <Link href={local ? "/add" : "/auth"}>Add a dua <Plus className="size-5" /></Link>
+                <Link href={local ? "/add" : "/auth"}>Save a dua <Plus className="size-5" /></Link>
               </Button>
               <Button asChild variant="ghost" size="lg" className="px-3 sm:text-base">
-                <a href="#preview">Try a preview <ArrowDown /></a>
+                <a href="#preview">Read a sample <ArrowDown /></a>
               </Button>
             </div>
           </div>
